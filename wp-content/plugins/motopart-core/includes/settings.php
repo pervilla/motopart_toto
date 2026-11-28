@@ -253,6 +253,20 @@ function motopart_settings_fields() {
 		'home_nosotros_intro'        => array( 'section' => 'home_textos', 'label' => 'Introducción: Nosotros', 'type' => 'textarea' ),
 		'home_contacto_title'        => array( 'section' => 'home_textos', 'label' => 'Título: Contacto', 'type' => 'text' ),
 		'home_contacto_intro'        => array( 'section' => 'home_textos', 'label' => 'Introducción: Contacto', 'type' => 'textarea' ),
+
+		// Integraciones.
+		'factiliza_token'            => array(
+			'section'     => 'integraciones',
+			'label'       => 'Token de Factiliza',
+			'type'        => 'password',
+			'description' => 'Se usa solo en el servidor para consultar DNI y RUC. Si defines MOTOPART_FACTILIZA_TOKEN en wp-config.php, ese valor tiene prioridad. Déjalo vacío para conservar el actual.',
+		),
+		'leads_email'                => array(
+			'section'     => 'integraciones',
+			'label'       => 'Correo que recibe las cotizaciones',
+			'type'        => 'email',
+			'description' => 'Si está vacío se usa el correo de contacto y, si tampoco existe, el del administrador del sitio.',
+		),
 	);
 }
 
@@ -270,6 +284,7 @@ function motopart_settings_sections() {
 		'portada'          => 'Portada audiovisual',
 		'combustible'      => 'Calculadora de combustible',
 		'seo'              => 'SEO y verificaciones',
+		'integraciones'    => 'Integraciones y cotizaciones',
 		'home_visibilidad' => 'Secciones visibles del Home',
 		'home_textos'      => 'Títulos e introducciones del Home',
 	);
@@ -344,6 +359,11 @@ function motopart_sanitize_settings( $input ) {
 				break;
 			case 'textarea':
 				$clean[ $key ] = sanitize_textarea_field( $value );
+				break;
+			case 'password':
+				$value = trim( sanitize_text_field( (string) $value ) );
+				// Si el campo llega vacío se conserva el valor guardado.
+				$clean[ $key ] = '' !== $value ? $value : (string) motopart_setting( $key, '' );
 				break;
 			default:
 				$clean[ $key ] = sanitize_text_field( $value );
@@ -436,6 +456,20 @@ function motopart_render_settings_field( $args ) {
 				esc_attr( $name ),
 				esc_attr( (string) $value )
 			);
+			break;
+
+		case 'password':
+			$constante = defined( 'MOTOPART_FACTILIZA_TOKEN' ) && MOTOPART_FACTILIZA_TOKEN;
+			printf(
+				'<input type="password" class="regular-text" id="%1$s" name="%2$s" value="" autocomplete="new-password" placeholder="%3$s" %4$s />',
+				esc_attr( $id ),
+				esc_attr( $name ),
+				esc_attr( '' !== (string) $value ? '•••••••• (guardado)' : 'Pega el token aquí' ),
+				$constante ? 'disabled' : ''
+			);
+			if ( $constante ) {
+				echo '<p class="description">El token está definido en <code>wp-config.php</code> y tiene prioridad sobre este campo.</p>';
+			}
 			break;
 
 		default:

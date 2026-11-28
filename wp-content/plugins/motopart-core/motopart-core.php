@@ -3,7 +3,7 @@
  * Plugin Name:       Motopart Core
  * Plugin URI:        https://motoparttoto.pe/
  * Description:       Funcionalidades de negocio de MOTOPART TOTO: tipos de contenido, taxonomías, campos personalizados y configuración comercial.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            MOTOPART TOTO S.A.C.
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MOTOPART_CORE_VERSION', '1.1.0' );
+define( 'MOTOPART_CORE_VERSION', '1.2.0' );
 define( 'MOTOPART_CORE_FILE', __FILE__ );
 define( 'MOTOPART_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MOTOPART_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -26,6 +26,8 @@ require_once MOTOPART_CORE_PATH . 'includes/helpers.php';
 require_once MOTOPART_CORE_PATH . 'includes/content-types.php';
 require_once MOTOPART_CORE_PATH . 'includes/meta-boxes.php';
 require_once MOTOPART_CORE_PATH . 'includes/settings.php';
+require_once MOTOPART_CORE_PATH . 'includes/factiliza.php';
+require_once MOTOPART_CORE_PATH . 'includes/leads.php';
 require_once MOTOPART_CORE_PATH . 'includes/admin.php';
 
 /**

@@ -64,6 +64,10 @@ function motopart_settings_defaults() {
 		'fuel_city_speed'          => '30',
 		'fuel_route_speed'         => '80',
 
+		// Integraciones y consultas.
+		'factiliza_token'          => '',
+		'leads_email'              => '',
+
 		// SEO.
 		'google_site_verification' => '',
 		'bing_site_verification'   => '',

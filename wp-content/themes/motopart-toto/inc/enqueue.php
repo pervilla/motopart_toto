@@ -47,6 +47,26 @@ function motopart_enqueue_assets() {
 		true
 	);
 	wp_script_add_data( 'motopart-main', 'strategy', 'defer' );
+
+	if ( function_exists( 'motopart_needs_cotizador' ) && motopart_needs_cotizador() ) {
+		wp_enqueue_style(
+			'motopart-cotizador',
+			MOTOPART_THEME_URL . '/assets/css/cotizador.css',
+			array( 'motopart-main' ),
+			motopart_asset_version( 'assets/css/cotizador.css' )
+		);
+
+		wp_enqueue_script(
+			'motopart-cotizador',
+			MOTOPART_THEME_URL . '/assets/js/cotizador.js',
+			array(),
+			motopart_asset_version( 'assets/js/cotizador.js' ),
+			true
+		);
+		wp_script_add_data( 'motopart-cotizador', 'strategy', 'defer' );
+
+		wp_localize_script( 'motopart-cotizador', 'motopartCotizador', motopart_cotizador_config() );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'motopart_enqueue_assets' );
 

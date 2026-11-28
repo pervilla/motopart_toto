@@ -89,6 +89,10 @@ get_header();
 							<?php endif; ?>
 
 							<div class="actions">
+								<a class="btn btn--primary" href="#cotizar">
+									<?php motopart_icon( 'arrow-right' ); ?>
+									<span>Cotizar ahora</span>
+								</a>
 								<a class="btn btn--wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
 									<?php motopart_icon( 'whatsapp' ); ?>
 									<span>Consultar disponibilidad</span>
@@ -187,6 +191,8 @@ get_header();
 					</div>
 				</aside>
 			</div>
+
+			<?php motopart_cotizador( get_the_ID() ); ?>
 
 			<?php if ( $related ) : ?>
 				<section class="section section--panel">
