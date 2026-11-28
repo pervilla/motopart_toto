@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Consultas y cotizaciones: tipo de contenido, endpoint de envío y avisos.
  *
@@ -202,7 +202,7 @@ function motopart_rest_cotizacion( $request ) {
 		return new WP_Error( 'motopart_lead_spam', 'No pudimos procesar la solicitud.', array( 'status' => 400 ) );
 	}
 
-	if ( ! motopart_rate_limit( 'cotizacion', 4, HOUR_IN_SECONDS ) ) {
+	if ( ! motopart_rate_limit( 'cotizacion', 6, HOUR_IN_SECONDS ) ) {
 		return new WP_Error( 'motopart_lead_limite', 'Enviaste varias consultas. Escríbenos por WhatsApp.', array( 'status' => 429 ) );
 	}
 

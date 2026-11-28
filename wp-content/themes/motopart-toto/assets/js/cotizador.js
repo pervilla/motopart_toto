@@ -21,6 +21,12 @@
 	}
 
 	function inicializar(form) {
+		if (!form || form.dataset.iniciado === '1') {
+			return;
+		}
+
+		form.dataset.iniciado = '1';
+
 		var pasos = Array.prototype.slice.call(form.querySelectorAll('[data-step]'));
 		var progreso = Array.prototype.slice.call(form.querySelectorAll('[data-progress]'));
 		var alerta = form.querySelector('[data-cotizador-alert]');
@@ -58,7 +64,7 @@
 			}
 		}
 
-		function irA(indice) {
+		function irA(indice, silencioso) {
 			actual = Math.max(0, Math.min(pasos.length - 1, indice));
 
 			pasos.forEach(function (paso, i) {
@@ -73,6 +79,10 @@
 					item.removeAttribute('aria-current');
 				}
 			});
+
+			if (silencioso) {
+				return;
+			}
 
 			var primero = pasos[actual].querySelector('input:not([type="hidden"]):not([name="website"]), select, textarea');
 			if (primero) {
@@ -365,7 +375,7 @@
 			});
 		}
 
-		irA(0);
+		irA(0, true);
 	}
 
 	Array.prototype.forEach.call(document.querySelectorAll('[data-cotizador]'), inicializar);

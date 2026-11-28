@@ -79,7 +79,7 @@ $nombre_modelo   = $modelo_actual ? $modelo_actual->post_title : '';
 										<?php echo esc_html( $modelo->post_title ); ?>
 									</option>
 								<?php endforeach; ?>
-								<option value="0" <?php selected( 0, $modelo_id ); ?>>Aún no lo sé / otro modelo</option>
+								<option value="0">Aún no lo sé / otro modelo</option>
 							</select>
 						</div>
 

@@ -7,6 +7,7 @@
 	background: var(--panel);
 	border-top: 1px solid var(--line);
 	border-bottom: 1px solid var(--line);
+	scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
 .cotizador__layout {
@@ -352,6 +353,12 @@
 }
 
 /* Confirmación */
+
+.cotizador__success[hidden],
+.cotizador__alert[hidden],
+.cotizador__form[hidden] {
+	display: none;
+}
 
 .cotizador__success {
 	display: flex;

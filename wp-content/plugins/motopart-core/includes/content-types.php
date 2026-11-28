@@ -275,6 +275,11 @@ function motopart_create_default_pages() {
 			'template' => 'page-contacto.php',
 			'excerpt'  => 'Canales de atención y ubicación.',
 		),
+		'cotiza'                     => array(
+			'title'    => 'Cotiza tu Yamaha',
+			'template' => 'page-cotiza.php',
+			'excerpt'  => 'Dinos qué modelo te interesa y te enviamos precio, disponibilidad y opciones de financiamiento.',
+		),
 	);
 
 	foreach ( $pages as $slug => $config ) {

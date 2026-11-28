@@ -4,6 +4,8 @@ Tema y plugin personalizados para el sitio institucional y comercial de **MOTOPA
 
 La Etapa 1 incluye portada audiovisual, catálogo de motocicletas, personalización, soluciones institucionales, promociones, repuestos, servicio técnico, experiencias, redes sociales, nosotros y contacto. Todo el contenido es administrable desde WordPress.
 
+La Ola 1 agrega el **cotizador con validación de DNI/RUC** (Factiliza), el registro de consultas en WordPress y el aviso por correo. Ver `docs/COTIZADOR.md`.
+
 La Etapa 2 (consultas y cotizaciones) está documentada en `docs/FASE-2-CONSULTAS-Y-COTIZACIONES.md` y **no se implementa todavía**.
 
 ## Requisitos
@@ -39,12 +41,16 @@ La Etapa 2 (consultas y cotizaciones) está documentada en `docs/FASE-2-CONSULTA
 6. Sube el vídeo y las imágenes a la **Biblioteca de Medios** y selecciónalos en la configuración de la portada.
 7. Crea el menú principal en **Apariencia → Menús** y asígnalo a la ubicación **Menú principal**.
    - Si no se asigna ningún menú, el tema muestra un menú institucional de respaldo.
-8. Publica el contenido:
+8. Configura el cotizador (ver `docs/COTIZADOR.md`):
+   - Define `MOTOPART_FACTILIZA_TOKEN` en `wp-config.php` o pega el token en **Motopart Toto → Configuración general → Integraciones y cotizaciones**.
+   - Indica el correo que recibe las cotizaciones.
+   - Publica la Política de privacidad y enlázala en **Documentos legales**.
+9. Publica el contenido:
    - Motocicletas, con imagen principal, segmento y especificaciones.
    - Promociones con fechas de vigencia.
    - Proyectos con categoría (personalización o institucional).
    - Eventos y publicaciones sociales.
-9. Revisa el sitio en escritorio y móvil.
+10. Revisa el sitio en escritorio y móvil, y envía una cotización de prueba.
 
 ## Recursos proporcionados
 
@@ -69,6 +75,8 @@ wp-content/
 
 ## Documentación
 
+- `docs/COTIZADOR.md`: configuración, seguridad y pruebas del cotizador con Factiliza.
+- `docs/GITHUB.md`: control de versiones y secretos.
 - `docs/ANALISIS-PRIMER-AVANCE-Y-FEEDBACK.md`: lectura del feedback del cliente («falta autonomía», «cambiar colores»), benchmark Yamaha Perú, brechas, plan y guion de reunión.
 - `docs/BENCHMARK-SITIOS-REFERENCIA-Y-MEJORAS.md`: análisis de sitios de referencia (Yamaha PE, Yamaha Corporation, SomosMoto, MotoQuad, Kasei) y 12 mejoras priorizadas.
 - `docs/paleta/`: comparativa visual de paletas y guía de implementación de la opción recomendada.

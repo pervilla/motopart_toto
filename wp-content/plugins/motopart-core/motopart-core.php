@@ -78,6 +78,7 @@ function motopart_core_maybe_upgrade() {
 	}
 
 	motopart_register_content_types();
+	motopart_create_default_pages();
 	motopart_grant_capabilities();
 	flush_rewrite_rules();
 	update_option( 'motopart_core_version', MOTOPART_CORE_VERSION );
