@@ -3234,3 +3234,61 @@ select:focus {
 .wp-block-button__link {
 	border-radius: var(--radius-pill);
 }
+
+/* --------------------------------------------------------------------------
+   Ajustes de móvil: el header no debe desbordarse
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 560px) {
+	.header__inner {
+		gap: 0.6rem;
+		padding-inline: 1rem;
+	}
+
+	.brand {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.brand__text {
+		min-width: 0;
+	}
+
+	.brand__name {
+		font-size: 0.8rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.brand__tag {
+		display: none;
+	}
+
+	.header__actions {
+		gap: 0.4rem;
+	}
+
+	.header__wa {
+		width: 40px;
+		height: 40px;
+		padding: 0;
+	}
+
+	.nav-toggle {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+/* El botón del rail debe caber en 240 px */
+.rail__foot .btn {
+	gap: 0.4rem;
+	padding-inline: 0.7rem;
+	font-size: 0.66rem;
+	letter-spacing: 0.04em;
+}
+
+.rail__foot .btn svg {
+	width: 16px;
+	height: 16px;
+}

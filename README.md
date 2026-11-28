@@ -45,12 +45,16 @@ La Etapa 2 (consultas y cotizaciones) está documentada en `docs/FASE-2-CONSULTA
    - Define `MOTOPART_FACTILIZA_TOKEN` en `wp-config.php` o pega el token en **Motopart Toto → Configuración general → Integraciones y cotizaciones**.
    - Indica el correo que recibe las cotizaciones.
    - Publica la Política de privacidad y enlázala en **Documentos legales**.
-9. Publica el contenido:
+9. Elige la paleta del sitio en **Motopart Toto → Configuración general → Apariencia**.
+   - Opciones disponibles: actual (grafito y rojo), A (corporativo claro), B (azul nocturno) y C (claro con rojo).
+   - Para comparar sin cambiar la configuración, abre cualquier página con `?paleta=a`, `?paleta=b` o `?paleta=c`.
+   - Capturas de referencia en `docs/paleta/`.
+10. Publica el contenido:
    - Motocicletas, con imagen principal, segmento y especificaciones.
    - Promociones con fechas de vigencia.
    - Proyectos con categoría (personalización o institucional).
    - Eventos y publicaciones sociales.
-10. Revisa el sitio en escritorio y móvil, y envía una cotización de prueba.
+11. Revisa el sitio en escritorio y móvil, y envía una cotización de prueba.
 
 ## Recursos proporcionados
 

@@ -254,6 +254,20 @@ function motopart_settings_fields() {
 		'home_contacto_title'        => array( 'section' => 'home_textos', 'label' => 'Título: Contacto', 'type' => 'text' ),
 		'home_contacto_intro'        => array( 'section' => 'home_textos', 'label' => 'Introducción: Contacto', 'type' => 'textarea' ),
 
+		// Apariencia.
+		'paleta'                     => array(
+			'section'     => 'apariencia',
+			'label'       => 'Paleta del sitio',
+			'type'        => 'select',
+			'options'     => array(
+				'actual' => 'Actual (grafito y rojo)',
+				'a'      => 'A · Corporativo claro',
+				'b'      => 'B · Azul nocturno',
+				'c'      => 'C · Claro con rojo',
+			),
+			'description' => 'Para comparar sin cambiar la configuración, abre cualquier página con ?paleta=a, ?paleta=b o ?paleta=c.',
+		),
+
 		// Integraciones.
 		'factiliza_token'            => array(
 			'section'     => 'integraciones',
@@ -284,6 +298,7 @@ function motopart_settings_sections() {
 		'portada'          => 'Portada audiovisual',
 		'combustible'      => 'Calculadora de combustible',
 		'seo'              => 'SEO y verificaciones',
+		'apariencia'       => 'Apariencia',
 		'integraciones'    => 'Integraciones y cotizaciones',
 		'home_visibilidad' => 'Secciones visibles del Home',
 		'home_textos'      => 'Títulos e introducciones del Home',
@@ -364,6 +379,10 @@ function motopart_sanitize_settings( $input ) {
 				$value = trim( sanitize_text_field( (string) $value ) );
 				// Si el campo llega vacío se conserva el valor guardado.
 				$clean[ $key ] = '' !== $value ? $value : (string) motopart_setting( $key, '' );
+				break;
+			case 'select':
+				$opciones      = isset( $field['options'] ) && is_array( $field['options'] ) ? $field['options'] : array();
+				$clean[ $key ] = array_key_exists( (string) $value, $opciones ) ? (string) $value : ( isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
 				break;
 			default:
 				$clean[ $key ] = sanitize_text_field( $value );
@@ -470,6 +489,24 @@ function motopart_render_settings_field( $args ) {
 			if ( $constante ) {
 				echo '<p class="description">El token está definido en <code>wp-config.php</code> y tiene prioridad sobre este campo.</p>';
 			}
+			break;
+
+		case 'select':
+			$opciones = isset( $args['options'] ) && is_array( $args['options'] ) ? $args['options'] : array();
+			printf(
+				'<select id="%1$s" name="%2$s">',
+				esc_attr( $id ),
+				esc_attr( $name )
+			);
+			foreach ( $opciones as $valor_opcion => $etiqueta_opcion ) {
+				printf(
+					'<option value="%1$s"%2$s>%3$s</option>',
+					esc_attr( $valor_opcion ),
+					selected( (string) $value, (string) $valor_opcion, false ),
+					esc_html( $etiqueta_opcion )
+				);
+			}
+			echo '</select>';
 			break;
 
 		default:

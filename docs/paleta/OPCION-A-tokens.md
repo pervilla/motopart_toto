@@ -1,5 +1,9 @@
 # Opción A · «Corporativo claro»: tokens y guía de implementación
 
+> **Estado:** la paleta ya está implementada como capa de estilos (`wp-content/themes/motopart-toto/assets/css/paletas.css`) y se elige en **Motopart Toto → Configuración general → Apariencia**. Las opciones A, B y C se pueden previsualizar con `?paleta=a`, `?paleta=b` y `?paleta=c`.
+>
+> Lo que sigue describe la **refactorización definitiva** de los 40 colores escritos a mano en `main.css`. Es recomendable hacerla cuando el cliente apruebe una opción, para no mantener dos capas de color.
+
 Objetivo: alinear la web con el azul del logotipo (`#26348C`), resolver el choque con las fotos de fondo blanco y cumplir contraste AA, sin reescribir el tema.
 
 > **Advertencia técnica:** hoy el CSS tiene **40 usos de color escritos a mano** (18 con `rgba(230, 0, 18, …)`, 11 con `rgba(11, 12, 16, …)`, más `#ffb4aa`, `#c7cdd8`, `#060709`, `#ffd166`). Cambiar solo los valores de `:root` deja el sitio a medias: el hero, los degradados y los badges seguirían oscuros. El trabajo real son dos pasos: **refactor a tokens semánticos** (1 día) y **cambio de paleta** (medio día).

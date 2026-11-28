@@ -31,8 +31,10 @@ if ( ! $btn2_url ) {
 }
 
 $btn2_is_whatsapp = false !== strpos( $btn2_url, 'wa.me' );
+
+$hero_modifier = $video_url ? ' hero--video' : ( $poster ? ' hero--poster' : ' hero--empty' );
 ?>
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero<?php echo esc_attr( $hero_modifier ); ?>" aria-labelledby="hero-title">
 	<div class="hero__media">
 		<?php if ( $video_url ) : ?>
 			<video

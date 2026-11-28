@@ -19,5 +19,6 @@ require_once MOTOPART_THEME_PATH . '/inc/icons.php';
 require_once MOTOPART_THEME_PATH . '/inc/class-motopart-icon-walker.php';
 require_once MOTOPART_THEME_PATH . '/inc/template-tags.php';
 require_once MOTOPART_THEME_PATH . '/inc/cotizador.php';
+require_once MOTOPART_THEME_PATH . '/inc/paletas.php';
 require_once MOTOPART_THEME_PATH . '/inc/seo.php';
 require_once MOTOPART_THEME_PATH . '/inc/block-patterns.php';

@@ -1,22 +1,34 @@
 # Paleta y color: material de decisión
 
-Esta carpeta contiene el material para decidir el cambio de colores con el cliente.
+Esta carpeta contiene el material para decidir el cambio de colores con el cliente. Las imágenes son **capturas del sitio real**, no maquetas.
 
 | Archivo | Qué es |
 | --- | --- |
-| `comparativa-paletas.png` | **Imagen principal.** Compara la paleta actual con las tres opciones, con los componentes reales del tema. Es la que se muestra en la reunión. |
-| `OPCION-A-tokens.md` | Guía de implementación de la opción recomendada: tokens CSS, mapa de reemplazo, los 40 puntos con color escrito a mano, logotipo y contraste verificado. |
-| `actual.html`, `opcion-a.html`, `opcion-b.html`, `opcion-c.html` | Bocetos en HTML que cargan el **CSS real del tema** (`../wp-content/themes/motopart-toto/assets/css/main.css`) con los tokens de cada opción. Se abren directamente en el navegador. Sirven para ver la paleta en movimiento, no como maqueta final. |
-| `_generate.py` | Genera los cuatro HTML anteriores. |
-| `_board.py` | Genera la imagen comparativa con PIL (Montserrat + Segoe UI). |
+| `comparativa-desktop.png` | Las cuatro paletas a 1440 px: actual, A, B y C. |
+| `comparativa-mobile.png` | Las cuatro paletas a 430 px (móvil). |
+| `OPCION-A-tokens.md` | Guía de la opción recomendada: tokens, contraste verificado y equivalencias. |
 
-## Cómo se generó la imagen
+## Cómo verlas en el sitio
 
-- Tokens tomados del tema real (`main.css:6-30`) y del logotipo entregado (`assets-provided/motopart-toto-logo.jpeg`, azul dominante `#26348C`, 67.97 % de los píxeles).
-- Contraste calculado con la fórmula WCAG 2.1 (ver tabla en `OPCION-A-tokens.md`).
-- La foto usada es la única entregada por el cliente (`assets-provided/fotografias/2025__yzf_r25.webp`).
-- Los textos son los del tema (hero, sección de modelos destacados).
+La paleta está implementada y se controla desde **Motopart Toto → Configuración general → Apariencia**. Sin cambiar la configuración, cualquier página admite una vista previa:
+
+```text
+https://motoparttoto.pe/?paleta=a
+https://motoparttoto.pe/?paleta=b
+https://motoparttoto.pe/?paleta=c
+https://motoparttoto.pe/cotiza/?paleta=a
+```
+
+Las vistas previas responden con `X-Robots-Tag: noindex` y no modifican la configuración del sitio.
+
+## Cómo se generaron las capturas
+
+- Sitio real servido en local con contenido de la base de datos del proyecto.
+- Chrome headless, 1440×1500 y 430×1480, sin caché de estilos.
+- Las capturas móviles se tomaron dentro de un iframe de 430 px para evitar el ancho mínimo que impone Chrome headless.
+- Tokens y overrides: `wp-content/themes/motopart-toto/assets/css/paletas.css`.
 
 ## Aviso
 
-La imagen es una **aproximación** de cómo se vería el sitio con cada paleta. No reemplaza la validación en el navegador con contenido real: el cambio definitivo requiere ejecutar la refactorización de tokens descrita en `OPCION-A-tokens.md`.
+La opción A y C están a nivel de paleta; la refactorización definitiva de los 40 colores escritos a mano en `main.css` sigue pendiente y está descrita en `OPCION-A-tokens.md`. Las capturas muestran el resultado con la capa de paleta aplicada.
+

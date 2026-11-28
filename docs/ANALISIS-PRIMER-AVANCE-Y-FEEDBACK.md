@@ -121,7 +121,7 @@ No hace falta teoría: el sitio es dark-first en todo. En un concesionario, la w
 
 ### Propuesta visual: tres direcciones para decidir
 
-![Comparativa de paletas](paleta/comparativa-paletas.png)
+![Comparativa de paletas sobre el sitio real](paleta/comparativa-desktop.png)
 
 | | Actual | Opción A · Corporativo claro | Opción B · Azul nocturno | Opción C · Claro con rojo |
 | --- | --- | --- | --- | --- |

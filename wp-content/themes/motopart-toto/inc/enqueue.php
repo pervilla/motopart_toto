@@ -48,6 +48,15 @@ function motopart_enqueue_assets() {
 	);
 	wp_script_add_data( 'motopart-main', 'strategy', 'defer' );
 
+	if ( function_exists( 'motopart_paleta_actual' ) && 'actual' !== motopart_paleta_actual() ) {
+		wp_enqueue_style(
+			'motopart-paletas',
+			MOTOPART_THEME_URL . '/assets/css/paletas.css',
+			array( 'motopart-main' ),
+			motopart_asset_version( 'assets/css/paletas.css' )
+		);
+	}
+
 	if ( function_exists( 'motopart_needs_cotizador' ) && motopart_needs_cotizador() ) {
 		wp_enqueue_style(
 			'motopart-cotizador',
