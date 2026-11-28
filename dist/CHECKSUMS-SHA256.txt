@@ -1,0 +1,7 @@
+# SHA-256 - Paquete toto.juanjui.pe
+# Verificar con: certutil -hashfile <archivo> SHA256
+
+0983173c1487780fb5c2bdcae1b137a8d9cfe6419249b6bf8d0911b97b919064  LEEME-DESPLIEGUE.md
+398ea20388afcf85b9fa32ef5a922e1e296f5727724b3aad3a37f951179d07cf  motopart-toto-database.sql
+7845ec1c9b151e121d889179b33d748d482aa21a621d4616bb8f5147510d6860  motopart-toto-uploads.zip
+bf00ef5d5f2c460d0c12fa1f4e6fff1dad74bd1fab1a0bcc010c1798d9e1b574  motopart-toto-web.zip

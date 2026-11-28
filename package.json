@@ -1,0 +1,16 @@
+{
+  "name": "motopart_toto",
+  "version": "1.0.0",
+  "description": "Tema y plugin personalizados para el sitio institucional y comercial de **MOTOPART TOTO S.A.C.**",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

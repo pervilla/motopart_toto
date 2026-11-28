@@ -1,0 +1,20 @@
+/*
+Theme Name: Motopart Toto
+Theme URI: https://motoparttoto.pe/
+Author: MOTOPART TOTO S.A.C.
+Author URI: https://motoparttoto.pe/
+Description: Tema oficial de MOTOPART TOTO. Experiencia digital premium inspirada en motorsport, con catálogo de motocicletas, proyectos, promociones, eventos y contenido administrable.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: motopart-toto
+Tags: custom-logo, custom-menu, featured-images, editor-style, translation-ready, accessibility-ready
+*/
+
+/*
+ * Los estilos del sitio se encuentran en assets/css/main.css.
+ * Este archivo solo contiene la cabecera obligatoria del tema.
+ */

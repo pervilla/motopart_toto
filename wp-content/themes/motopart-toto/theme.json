@@ -1,0 +1,118 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"custom": true,
+			"customGradient": true,
+			"palette": [
+				{ "slug": "canvas", "color": "#0B0C10", "name": "Negro grafito" },
+				{ "slug": "panel", "color": "#121316", "name": "Panel" },
+				{ "slug": "panel-elevated", "color": "#1A1C22", "name": "Panel elevado" },
+				{ "slug": "line", "color": "#23262D", "name": "Línea sutil" },
+				{ "slug": "line-strong", "color": "#323743", "name": "Línea interactiva" },
+				{ "slug": "text", "color": "#E3E2E8", "name": "Texto" },
+				{ "slug": "muted", "color": "#94A3B8", "name": "Texto secundario" },
+				{ "slug": "white", "color": "#FFFFFF", "name": "Blanco" },
+				{ "slug": "racing-red", "color": "#E60012", "name": "Rojo Yamaha" },
+				{ "slug": "racing-red-hover", "color": "#FF1A2A", "name": "Rojo Yamaha hover" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"lineHeight": true,
+			"fontFamilies": [
+				{
+					"slug": "montserrat",
+					"name": "Montserrat",
+					"fontFamily": "Montserrat, system-ui, sans-serif"
+				},
+				{
+					"slug": "inter",
+					"name": "Inter",
+					"fontFamily": "Inter, system-ui, -apple-system, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.8125rem", "name": "Pequeño" },
+				{ "slug": "medium", "size": "1rem", "name": "Medio" },
+				{ "slug": "large", "size": "1.25rem", "name": "Grande" },
+				{ "slug": "x-large", "size": "clamp(2rem, 1.4rem + 2.6vw, 3rem)", "name": "Extra grande" },
+				{ "slug": "xx-large", "size": "clamp(2.5rem, 1.5rem + 4vw, 4.5rem)", "name": "Hero" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "vh", "vw", "%" ],
+			"spacingSizes": [
+				{ "slug": "10", "size": "0.375rem", "name": "XS" },
+				{ "slug": "20", "size": "0.75rem", "name": "S" },
+				{ "slug": "30", "size": "1.25rem", "name": "M" },
+				{ "slug": "40", "size": "2rem", "name": "L" },
+				{ "slug": "50", "size": "3.5rem", "name": "XL" },
+				{ "slug": "60", "size": "6rem", "name": "2XL" }
+			]
+		},
+		"blocks": {
+			"core/button": {
+				"border": { "radius": true }
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#0B0C10",
+			"text": "#E3E2E8"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|inter",
+			"fontSize": "1rem",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "#E60012" },
+				"typography": { "textDecoration": "none" }
+			},
+			"h1": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|montserrat",
+					"fontWeight": "800"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|montserrat",
+					"fontWeight": "700"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|montserrat",
+					"fontWeight": "700"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "#E60012",
+					"text": "#FFFFFF"
+				},
+				"border": { "radius": "9999px" },
+				"typography": { "fontWeight": "600" }
+			}
+		},
+		"blocks": {
+			"core/group": {
+				"color": { "background": "#0B0C10", "text": "#E3E2E8" }
+			},
+			"core/quote": {
+				"color": { "text": "#FFFFFF" },
+				"border": { "color": "#E60012", "width": "0 0 0 3px" }
+			}
+		}
+	}
+}

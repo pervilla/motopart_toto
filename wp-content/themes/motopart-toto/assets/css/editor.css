@@ -1,0 +1,39 @@
+.editor-styles-wrapper {
+	background-color: #0b0c10;
+	color: #e3e2e8;
+	font-family: "Inter", system-ui, sans-serif;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+	font-family: "Montserrat", system-ui, sans-serif;
+	color: #ffffff;
+}
+
+.editor-styles-wrapper a {
+	color: #e60012;
+}
+
+.editor-styles-wrapper .pattern-hero,
+.editor-styles-wrapper .pattern-cta {
+	padding: 2rem;
+	border: 1px solid #23262d;
+	border-radius: 16px;
+	background: #121316;
+}
+
+.editor-styles-wrapper .eyebrow {
+	color: #e60012;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.editor-styles-wrapper .wp-block-button__link {
+	border-radius: 9999px;
+	background: #e60012;
+	color: #ffffff;
+}

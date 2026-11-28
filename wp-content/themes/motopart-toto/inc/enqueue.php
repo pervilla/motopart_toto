@@ -1,0 +1,90 @@
+<?php
+/**
+ * Carga de estilos y scripts.
+ *
+ * @package MotopartToto
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Devuelve la versión de un archivo del tema.
+ *
+ * @param string $relative Ruta relativa al tema.
+ * @return string
+ */
+function motopart_asset_version( $relative ) {
+	$file = MOTOPART_THEME_PATH . '/' . ltrim( $relative, '/' );
+
+	return file_exists( $file ) ? (string) filemtime( $file ) : MOTOPART_THEME_VERSION;
+}
+
+/**
+ * Encola los recursos del frontend.
+ */
+function motopart_enqueue_assets() {
+	wp_enqueue_style(
+		'motopart-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style(
+		'motopart-main',
+		MOTOPART_THEME_URL . '/assets/css/main.css',
+		array( 'motopart-fonts' ),
+		motopart_asset_version( 'assets/css/main.css' )
+	);
+
+	wp_enqueue_script(
+		'motopart-main',
+		MOTOPART_THEME_URL . '/assets/js/main.js',
+		array(),
+		motopart_asset_version( 'assets/js/main.js' ),
+		true
+	);
+	wp_script_add_data( 'motopart-main', 'strategy', 'defer' );
+}
+add_action( 'wp_enqueue_scripts', 'motopart_enqueue_assets' );
+
+/**
+ * Agrega preconnect para las fuentes.
+ */
+function motopart_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = array(
+			'href'        => 'https://fonts.googleapis.com',
+			'crossorigin' => 'anonymous',
+		);
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'motopart_resource_hints', 10, 2 );
+
+/**
+ * Estilos del editor de bloques.
+ */
+function motopart_block_editor_assets() {
+	wp_enqueue_style(
+		'motopart-editor-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style(
+		'motopart-editor',
+		MOTOPART_THEME_URL . '/assets/css/editor.css',
+		array( 'motopart-editor-fonts' ),
+		motopart_asset_version( 'assets/css/editor.css' )
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'motopart_block_editor_assets' );

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "error-container": "#93000a", "on-secondary": "#2f3131", "tertiary": "#b9c8de", "inverse-primary": "#c0000d", "racing-red-hover": "#FF1A2A", "on-primary-container": "#fff7f6", "on-tertiary-fixed-variant": "#39485a", "surface-dim": "#121317", "border-interactive": "#323743", "error": "#ffb4ab", "background": "#121317", "primary-container": "#e60012", "on-surface-variant": "#e9bcb6", "on-primary": "#690003", "on-secondary-container": "#b4b5b5", "tertiary-fixed-dim": "#b9c8de", "surface-canvas": "#0B0C10", "inverse-surface": "#e3e2e8", "secondary-fixed-dim": "#c6c6c7", "surface-panel-elevated": "#1A1C22", "inverse-on-surface": "#2f3035", "surface-container-high": "#292a2e", "secondary": "#c6c6c7", "outline": "#af8782", "on-background": "#e3e2e8", "on-tertiary": "#233143", "on-error": "#690005", "surface-bright": "#38393e", "racing-red-muted": "rgba(230, 0, 18, 0.12)", "secondary-fixed": "#e2e2e2", "surface-variant": "#343439", "tertiary-fixed": "#d4e4fa", "primary": "#ffb4aa", "primary-fixed-dim": "#ffb4aa", "surface-tint": "#ffb4aa", "surface-container-low": "#1a1b20", "on-secondary-fixed-variant": "#454747", "on-error-container": "#ffdad6", "outline-variant": "#5f3f3b", "surface-container-lowest": "#0d0e12", "on-tertiary-fixed": "#0d1c2d", "on-surface": "#e3e2e8", "on-primary-fixed": "#410001", "on-secondary-fixed": "#1a1c1c", "surface-panel": "#121316", "primary-fixed": "#ffdad5", "border-subtle": "#23262D", "on-tertiary-container": "#f6f8ff", "on-primary-fixed-variant": "#930007", "surface-container-highest": "#343439", "surface": "#121317", "secondary-container": "#454747", "tertiary-container": "#647387", "surface-container": "#1f1f24" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-2xl": "6rem", "space-md": "1.25rem", "space-xs": "0.375rem", "margin": "1.25rem", "space-sm": "0.75rem", "gutter-desktop": "2rem", "space-lg": "2rem", "gutter": "1.5rem", "margin-tablet": "2.5rem", "margin-desktop": "4rem", "space-xl": "3.5rem" }, fontFamily: { "display-hero": ["Montserrat"], "label-ui": ["Inter"], "display-hero-mobile": ["Montserrat"], "body-lg": ["Inter"], "title-editorial": ["Montserrat"], "label-mono": ["Inter"], "headline-lg-mobile": ["Montserrat"], "headline-lg": ["Montserrat"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Montserrat"], "headline-sm": ["Montserrat"] }, fontSize: { "display-hero": ["4.5rem", { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "800" }], "label-ui": ["0.8125rem", { lineHeight: "1.2", letterSpacing: "0.02em", fontWeight: "500" }], "display-hero-mobile": ["2.75rem", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }], "body-lg": ["1.125rem", { lineHeight: "1.6", letterSpacing: "-0.01em", fontWeight: "400" }], "title-editorial": ["1.125rem", { lineHeight: "1.4", letterSpacing: "0.08em", fontWeight: "700" }], "label-mono": ["0.6875rem", { lineHeight: "1.2", letterSpacing: "0.14em", fontWeight: "600" }], "headline-lg-mobile": ["2rem", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg": ["3rem", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "700" }], "body-md": ["0.9375rem", { lineHeight: "1.55", letterSpacing: "0em", fontWeight: "400" }], "body-sm": ["0.8125rem", { lineHeight: "1.5", letterSpacing: "0.01em", fontWeight: "400" }], "headline-md": ["2rem", { lineHeight: "1.25", letterSpacing: "0em", fontWeight: "700" }], "headline-sm": ["1.375rem", { lineHeight: "1.3", letterSpacing: "0.01em", fontWeight: "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0B0C10;color:#e3e2e8;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#mobile-drawer.active{transform:translateX(0);pointer-events:auto;}#mobile-drawer{transform:translateX(100%);pointer-events:none;transition:transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);}</style></head><body class="bg-surface-canvas font-body-md flex flex-col min-h-screen text-on-surface selection:bg-primary-container selection:text-white"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.5)] pt-safe"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-3"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCAm4rrOdVakiBvNnS1Bk_ZG8NwQC9M0Ju02VCNvs8EpS-IKUMNeJNIr7YwZNmOmn0Bg3vVbQsHmQk-x5uJBfpdzVDtBrhR36eJFyswSqA0_GWpFZQbpS2PTEWw6rsdBNCAU6w0cvpc7GOV51cOYTKOvOrZ3FDXzCGtHo9Lm8OIY44r_gOw-9j_tnoqHubTuFW8DGBCIZpqMIhsIzBhuzbvxQ0QWnqQCegS6e2qgzkn3NAHQBa-mUxzXxw"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-on-surface tracking-wider uppercase">MOTOPART TOTO</span><span class="px-1.5 py-0.5 rounded-full bg-primary-container text-[0.625rem] font-bold tracking-widest text-on-primary-container uppercase">YAMAHA</span></div><span class="font-label-mono text-label-mono text-secondary tracking-widest uppercase">Concesionario Exclusivo</span></div></div><div class="flex items-center gap-2"><a class="h-11 px-3.5 rounded-full bg-[#25D366]/10 text-[#25D366] flex items-center gap-1.5 transition-colors active:bg-[#25D366]/20" href="https://wa.me/" target="_blank"><span class="material-symbols-outlined text-lg leading-none">chat</span><span class="font-label-ui text-label-ui font-bold uppercase tracking-wider hidden xs:inline">WA</span></a><button aria-label="Menu" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface bg-surface-container/60 hover:bg-surface-container-high transition-colors" id="drawer-trigger"><span class="material-symbols-outlined text-2xl">menu</span></button></div></div></header><div class="fixed inset-0 z-50 bg-surface-canvas/95 backdrop-blur-2xl flex flex-col justify-between pt-safe pb-safe" id="mobile-drawer"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-mono text-label-mono tracking-widest text-secondary uppercase">Menú Concesionario</span></div><button aria-label="Close Menu" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface bg-surface-panel-elevated hover:bg-surface-container-high transition-colors" id="drawer-close"><span class="material-symbols-outlined text-2xl">close</span></button></div><div class="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-2"><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="inicio" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">two_wheeler</span>Inicio</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="motocicletas" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">sports_motorsports</span>Motocicletas</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="personalizacion" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">tune</span>Personalización</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="soluciones-institucionales" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">domain</span>Soluciones Institucionales</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="promociones" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">loyalty</span>Promociones</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="repuestos-y-accesorios" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">build</span>Repuestos y Accesorios</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="servicio-tecnico" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">settings_suggest</span>Servicio Técnico</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="experiencias" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">flag</span>Experiencias</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="nosotros" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">verified_user</span>Nosotros</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a><a class="drawer-link flex items-center justify-between py-3.5 px-4 rounded-xl text-on-surface hover:text-white hover:bg-surface-panel-elevated transition-all font-title-editorial text-title-editorial uppercase tracking-wider" data-path="contacto" href="#"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-xl">support_agent</span>Contacto</span><span class="material-symbols-outlined text-secondary text-sm">arrow_forward_ios</span></a></div><div class="p-6 bg-surface-panel-elevated/40"><div class="flex flex-col gap-3"><div class="font-label-mono text-label-mono text-secondary uppercase">Línea Directa MotoPart Toto</div><a class="w-full py-3.5 px-6 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-center flex items-center justify-center gap-2 hover:bg-racing-red-hover transition-colors shadow-[0_4px_24px_rgba(230,0,18,0.35)]" href="https://wa.me/" target="_blank"><span class="material-symbols-outlined">send</span><span>ASESORÍA YAMAHA WHATSAPP</span></a></div></div></div><main class="flex-1 flex flex-col relative w-full pt-16 pb-32 bg-surface-canvas"><div class="flex flex-col w-full text-on-surface">
+<!-- 1. HERO CINEMATOGRÁFICO (YZF-R25) -->
+<section class="relative w-full overflow-hidden bg-surface-canvas">
+<div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[560px] overflow-hidden">
+<img alt="Yamaha YZF-R25 en pista nocturna" class="w-full h-full object-cover object-right sm:object-center transform scale-105 transition-transform duration-700 ease-out hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC8Megh90ydbqXjSrrGHomAWTCGBXIFAWHCnyFVMCvzWLYD6-fiShfIlAgUkWsWGoLVGwDhG8znNTfREX7BNyStgbyLm4-Ud0g5F611EJZ1o954-mtai2d_iqAQiBSnTYv0TEUt6rUuY3LhUvtYvqc1Yfap1jKFYqu_uIpfYzArgxf_STmbiusmJvpx9pdhy4rjQQfX8hhN4_L2Yl9pmPYDSj847qAcCZY_gEH5umgFIl0TVI9bNeR"/>
+<!-- Gradients & Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-canvas via-surface-canvas/40 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-canvas/90 via-surface-canvas/30 to-transparent"></div>
+<!-- Video Live Indicator Badge -->
+<div class="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-panel-elevated/80 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-mono text-label-mono tracking-widest text-on-surface uppercase">R-World 4K • En Circuito</span>
+</div>
+</div>
+<!-- Editorial Tagline Overlay -->
+<div class="px-5 pt-2 pb-8 flex flex-col gap-4 relative z-10 -mt-16 sm:-mt-24">
+<div class="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded-full bg-primary-container/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-label-mono font-bold tracking-widest uppercase">YZF-R25 • Supersport DNA</span>
+</div>
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black tracking-tight text-white uppercase leading-none">
+          Evolucionamos<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-secondary">contigo.</span>
+</h1>
+<p class="font-body-md text-body-md text-secondary leading-relaxed max-w-md">
+          La pasión por Yamaha se vive en cada recorrido. Descubre motocicletas de alta ingeniería, accesorios oficiales y soluciones a tu medida.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-3 pt-2">
+<a class="w-full sm:w-auto h-12 px-8 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(230,0,18,0.35)] active:scale-[0.98] transition-transform" href="#showroom">
+<span>Explorar Motocicletas</span>
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</a>
+<a class="w-full sm:w-auto h-12 px-6 rounded-full bg-surface-panel-elevated/90 backdrop-blur-md text-on-surface hover:text-white font-title-editorial text-title-editorial flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-transform" href="https://wa.me/?text=Hola%20Motopart%20Toto,%20deseo%20cotizar%20la%20Yamaha%20YZF-R25" target="_blank">
+<span class="material-symbols-outlined text-[#25D366] text-xl">chat</span>
+<span>Cotizar por WhatsApp</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 2. SHOWROOM DIGITAL DE MOTOCICLETAS YAMAHA -->
+<section class="py-10 px-5 flex flex-col gap-6 bg-surface-canvas" id="showroom">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary-container rounded-full"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Gama Oficial Yamaha</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+        Showroom Digital
+      </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+        Precisión japonesa, rendimiento inquebrantable y asesoría comercial certificada.
+      </p>
+</div>
+<!-- Segment Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+<button class="filter-btn active-filter px-5 py-2 rounded-full font-label-ui text-label-ui uppercase tracking-wider bg-white text-surface-canvas font-bold shadow-md transition-colors" data-segment="all">
+        Todos
+      </button>
+<button class="filter-btn px-5 py-2 rounded-full font-label-ui text-label-ui uppercase tracking-wider bg-surface-panel-elevated text-secondary hover:text-white transition-colors" data-segment="sport">
+        Sport
+      </button>
+<button class="filter-btn px-5 py-2 rounded-full font-label-ui text-label-ui uppercase tracking-wider bg-surface-panel-elevated text-secondary hover:text-white transition-colors" data-segment="naked">
+        Hyper Naked
+      </button>
+<button class="filter-btn px-5 py-2 rounded-full font-label-ui text-label-ui uppercase tracking-wider bg-surface-panel-elevated text-secondary hover:text-white transition-colors" data-segment="doble">
+        Doble Propósito
+      </button>
+<button class="filter-btn px-5 py-2 rounded-full font-label-ui text-label-ui uppercase tracking-wider bg-surface-panel-elevated text-secondary hover:text-white transition-colors" data-segment="urban">
+        Urbanas
+      </button>
+</div>
+<!-- Motorcycle Cards Stack -->
+<div class="flex flex-col gap-6" id="bike-grid">
+<!-- Card 1: R25 Sport -->
+<article class="bike-card rounded-2xl bg-surface-panel overflow-hidden shadow-lg flex flex-col" data-segment="sport">
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Yamaha YZF-R25 supersport racing motorcycle in intense Yamaha blue and black livery, studio angled low shot with carbon fiber textures, dramatic rim lighting on aerodynamic fairings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL7sMELqnV6fSCx6Q3yRoERIVsNU3DswVvOhkJcikMGUfHDeK5ODJNDFboLzJr6zcL140nGKonCj-xxkvfjbvkjhSmajq4E7UXop6PrEEb1zfalFrrVqVovSC1v71icb15n4G4uq9P1rZbtQNlYGykvB0aQQgtKKUJroRlTtO-NUKUv1Vlshw5-5bwPpO7jFvAAdPqUgldGBTuqXenYNeHgDWBTJuO1HuSLM6tuJY"/>
+<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-canvas/80 backdrop-blur-md">
+<span class="font-label-mono text-label-mono text-primary font-bold tracking-widest uppercase">249 CC • DOHC Bi-Cilíndrico</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-primary-container text-white text-[0.625rem] font-bold tracking-widest uppercase">
+            R-Series
+          </span>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Supersport Line</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-white uppercase tracking-tight">Yamaha YZF-R25</h3>
+</div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Pura genética de competición R-World. Chasis liviano, aceleración milimétrica y agilidad indomable en cada curva del asfalto.
+          </p>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-secondary">
+<div class="flex items-center gap-1.5 font-label-mono text-[0.6875rem]">
+<span class="material-symbols-outlined text-primary text-base">verified</span>
+<span>Garantía Oficial Yamaha</span>
+</div>
+<span class="font-label-mono text-[0.6875rem] text-primary uppercase font-bold">Entrega Inmediata</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<a class="flex-1 py-3 rounded-full bg-surface-panel-elevated hover:bg-surface-container-high text-white font-title-editorial text-title-editorial text-center transition-colors" href="https://wa.me/?text=Deseo%20conocer%20m%C3%A1s%20del%20modelo%20Yamaha%20YZF-R25" target="_blank">
+              Conoce el modelo
+            </a>
+<a class="px-5 py-3 rounded-full bg-primary-container text-on-primary-container font-title-editorial text-title-editorial text-center flex items-center justify-center gap-1.5 active:scale-95 transition-transform" href="https://wa.me/?text=Deseo%20cotizar%20financiamiento%20de%20Yamaha%20YZF-R25" target="_blank">
+<span class="material-symbols-outlined text-base">point_of_sale</span>
+<span>Cotizar</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 2: MT-03 Naked -->
+<article class="bike-card rounded-2xl bg-surface-panel overflow-hidden shadow-lg flex flex-col" data-segment="naked">
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Yamaha MT-03 hyper naked motorcycle in matte dark gray with vibrant cyan accents, aggressive dual eye LED headlights illuminated in a dark underground garage environment, cinematic contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN-6KWNjdi5I-rRv4orxu3S1VMwIiHHNhYtYK4yjyPkWd86KqgFECOlGPqumI0jr292Vd-i4Ozl8qgAX3XXsXBF70fb6qcA6N8S4eiiaIvjhrFf9mVFYjFWzXYVH-Bfbr5reLx1L33Qx2OfLiJr7FVUyqxCcTuIuO0W7T4ZzJTEt_F77rye_SiKi_1HtWEHlnkSUC460BGHk3jEal-oMvJHKiTvPeIwrS3tlDDhTc"/>
+<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-canvas/80 backdrop-blur-md">
+<span class="font-label-mono text-label-mono text-primary font-bold tracking-widest uppercase">321 CC • 41.4 HP • CP2 Heritage</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-highest text-white text-[0.625rem] font-bold tracking-widest uppercase">
+            Dark Side of Japan
+          </span>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Hyper Naked Series</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-white uppercase tracking-tight">Yamaha MT-03</h3>
+</div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            El lado oscuro de Japón. Torque explosivo a bajas revoluciones, postura de ataque depredadora y suspensión invertida de alto tacto.
+          </p>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-secondary">
+<div class="flex items-center gap-1.5 font-label-mono text-[0.6875rem]">
+<span class="material-symbols-outlined text-primary text-base">speed</span>
+<span>Frenos ABS Doble Canal</span>
+</div>
+<span class="font-label-mono text-[0.6875rem] text-secondary uppercase">Plan 0% Interés</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<a class="flex-1 py-3 rounded-full bg-surface-panel-elevated hover:bg-surface-container-high text-white font-title-editorial text-title-editorial text-center transition-colors" href="https://wa.me/?text=Deseo%20informaci%C3%B3n%20sobre%20la%20Yamaha%20MT-03" target="_blank">
+              Conoce el modelo
+            </a>
+<a class="px-5 py-3 rounded-full bg-primary-container text-on-primary-container font-title-editorial text-title-editorial text-center flex items-center justify-center gap-1.5 active:scale-95 transition-transform" href="https://wa.me/?text=Cotizar%20Yamaha%20MT-03%20con%20Motopart%20Toto" target="_blank">
+<span class="material-symbols-outlined text-base">point_of_sale</span>
+<span>Cotizar</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 3: XTZ 150 Doble Propósito -->
+<article class="bike-card rounded-2xl bg-surface-panel overflow-hidden shadow-lg flex flex-col" data-segment="doble">
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Yamaha XTZ 150 dual sport adventure motorcycle covered in dust droplets on a rugged Peruvian Andean mountain trail, high ground clearance, spoked wheels, crisp sunlight breaking through mountain clouds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqY49f5l887Pzd37YFYMSF4Zdwzr84fk1XgR11OUAGQiKZ2MITyUaoHXVguFQ7IxD1ibteBoLjcvF9F-Xkr8Vu-epv0psynmnyIeY4DGqSwv_pPWwmHVPA9bMF3DgJSIxD-U8EqE5WIpwv3tmHBQ70So0FJGwK23txLL-cb98-ZKpnOawg6a8tVxh5MeRMFFxjfgaTwfHcc4mPyfNhkWUJiYbqDvcozWlifr-9yUk"/>
+<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-canvas/80 backdrop-blur-md">
+<span class="font-label-mono text-label-mono text-primary font-bold tracking-widest uppercase">149 CC • Inyección Electrónica</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-highest text-white text-[0.625rem] font-bold tracking-widest uppercase">
+            All-Terrain
+          </span>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Aventura y Ciudad</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-white uppercase tracking-tight">Yamaha XTZ 150</h3>
+</div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Versatilidad insuperable para conquistar asfalto urbano y caminos irregulares. Suspensión Monocross de largo recorrido y confort total.
+          </p>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-secondary">
+<div class="flex items-center gap-1.5 font-label-mono text-[0.6875rem]">
+<span class="material-symbols-outlined text-primary text-base">terrain</span>
+<span>Tanque 12L Gran Autonomía</span>
+</div>
+<span class="font-label-mono text-[0.6875rem] text-primary uppercase font-bold">Stock Disponible</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<a class="flex-1 py-3 rounded-full bg-surface-panel-elevated hover:bg-surface-container-high text-white font-title-editorial text-title-editorial text-center transition-colors" href="https://wa.me/?text=Deseo%20conocer%20m%C3%A1s%20de%20la%20Yamaha%20XTZ%20150" target="_blank">
+              Conoce el modelo
+            </a>
+<a class="px-5 py-3 rounded-full bg-primary-container text-on-primary-container font-title-editorial text-title-editorial text-center flex items-center justify-center gap-1.5 active:scale-95 transition-transform" href="https://wa.me/?text=Cotizar%20Yamaha%20XTZ%20150%20con%20Motopart%20Toto" target="_blank">
+<span class="material-symbols-outlined text-base">point_of_sale</span>
+<span>Cotizar</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 4: NMAX 155 Urban Mobility -->
+<article class="bike-card rounded-2xl bg-surface-panel overflow-hidden shadow-lg flex flex-col" data-segment="urban">
+<div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Modern Yamaha NMAX 155 maxi scooter in matte metallic black finish parked elegantly next to contemporary glass corporate architecture, daytime reflection, smart and premium urban commuting look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD77doBFYQcbOuRraAJL3Uds_I9j65EQpGK8DZAZ3fhC9l-JM9be4Emdm6GfFopT8QA6bLIAykgzlYqQLSb_Ful0ZH9jHYWteVij4ZNTuYRpBCinAOcGgy3vAWW-aFWtSUjGlfa3oT6Sg2hl-pdYYvdiDNYIgnHlCzeRJJvFYi4bro-F7XibSU9yB3xEWghKXlDEZq59NgHrFJk8VJgYRKshKwifgbxNIKo68cDq7A"/>
+<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-canvas/80 backdrop-blur-md">
+<span class="font-label-mono text-label-mono text-primary font-bold tracking-widest uppercase">155 CC • Blue Core • VVA</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-highest text-white text-[0.625rem] font-bold tracking-widest uppercase">
+            Y-Connect
+          </span>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Movilidad Ejecutiva</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-white uppercase tracking-tight">Yamaha NMAX 155 Connected</h3>
+</div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Tecnología Blue Core con válvulas VVA, control de tracción TCS y conectividad bluetooth Y-Connect directo a tu smartphone.
+          </p>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-secondary">
+<div class="flex items-center gap-1.5 font-label-mono text-[0.6875rem]">
+<span class="material-symbols-outlined text-primary text-base">smartphone</span>
+<span>Smart Key System</span>
+</div>
+<span class="font-label-mono text-[0.6875rem] text-secondary uppercase">Entrega en 24h</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<a class="flex-1 py-3 rounded-full bg-surface-panel-elevated hover:bg-surface-container-high text-white font-title-editorial text-title-editorial text-center transition-colors" href="https://wa.me/?text=Deseo%20conocer%20la%20Yamaha%20NMAX%20155" target="_blank">
+              Conoce el modelo
+            </a>
+<a class="px-5 py-3 rounded-full bg-primary-container text-on-primary-container font-title-editorial text-title-editorial text-center flex items-center justify-center gap-1.5 active:scale-95 transition-transform" href="https://wa.me/?text=Cotizar%20Yamaha%20NMAX%20155" target="_blank">
+<span class="material-symbols-outlined text-base">point_of_sale</span>
+<span>Cotizar</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+<!-- Showroom Verification Note -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-2xl flex-shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">
+        Consulta disponibilidad de colores, stock y planes de financiamiento a tu medida con nuestro equipo comercial verificado.
+      </p>
+</div>
+</section>
+<!-- 3. PERSONALIZA TU YAMAHA -->
+<section class="py-10 px-5 bg-surface-panel flex flex-col gap-6 relative overflow-hidden">
+<!-- Ambient Accent Glow -->
+<div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary-container rounded-full"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Custom Engineering</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+        Personaliza tu Yamaha
+      </h2>
+<p class="font-body-md text-body-md text-secondary">
+        Equipamiento homologado diseñado con precisión milimétrica a tu estilo de conducción y necesidades operativas.
+      </p>
+</div>
+<!-- Customization Grid (2x2) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
+<!-- Option 1: Baúles y Maleteros -->
+<div class="p-4 rounded-2xl bg-surface-panel-elevated shadow-md flex flex-col gap-3 group">
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-canvas relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Heavy-duty motorcycle aluminum top case trunk and side panniers mounted on a touring motorcycle, adventure travel gear, premium anodized black finish with Yamaha decals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSUEFaFTSQi9ryJr1FjbjCNAf-P8Rh-Ca1aU9d1uqt3A2qTWLaOpGqjdBJsfvQRWedec9Oux9ieUGhyg6Im2eBwkJdo9joj_TkznnHpLa28Srm5VVa2K6xjiYHVYYZFNGeVUwuDmUE88BZgvcMXH0923ERBgNyDW6mIf3kmIDOGhtmNhAFUSXjNPO1un5yJKY85QKhu9slmH1AXakE3nd5WWY_naRo9JSAfVnaMeU"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-surface-canvas/80 text-[0.625rem] font-bold font-label-mono text-white uppercase">
+            Touring &amp; Carga
+          </div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Baúles y Maleteros</h4>
+<p class="font-body-sm text-body-sm text-secondary">Capacidad de 30L a 45L en aluminio reforzado o polímero de alta resistencia al impacto.</p>
+</div>
+</div>
+<!-- Option 2: Parrillas y Sliders -->
+<div class="p-4 rounded-2xl bg-surface-panel-elevated shadow-md flex flex-col gap-3 group">
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-canvas relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High grade steel crash bar protection sliders and reinforced rear cargo luggage rack mounted on a naked sports motorcycle, industrial precision close-up, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCISg-8dUZ8xmRw9eEMQ7zr0bKg8Oxg3t7d7Yh-l35SXlbCBrSJPpn4AJQZsOxdhOnUJuQl3MPEc7PQS8sb7VHzmQhCQCiRMlG2ubjqSwhcHQQQ7d0NwoCHpwqmVCUQUeWVVJYx7efEN_hU2jgoREAGQuPn_fscjrn9R6Lhz5fQqSAMHWIwA_w2USwPswYSMAZcuznuCv1Fgupg9RnglsXxc8JjS1hZb9YEr4oOBQE"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-surface-canvas/80 text-[0.625rem] font-bold font-label-mono text-white uppercase">
+            Seguridad Pasiva
+          </div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Parrillas &amp; Sliders</h4>
+<p class="font-body-sm text-body-sm text-secondary">Defensas integrales de motor, parachoques y parrillas tubulares con corte láser sin soldadura tosca.</p>
+</div>
+</div>
+<!-- Option 3: Soportes y Cabinas Digitales -->
+<div class="p-4 rounded-2xl bg-surface-panel-elevated shadow-md flex flex-col gap-3 group">
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-canvas relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Handlebar cockpit of a motorcycle with precision vibration-dampened smartphone mount holding a phone with GPS navigation, dual USB quick-charge 3.0 ports, metallic handlebar finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDROF1jOrnO__4rZCztN3nleict70sLronyiEtnuipQaRpuAwsBFJ4cDV1-uhBYe3Qj_4s0xk17C74xEfOryjcVqGa7_XDDjB3v1bkD31dJicQ2KCyDYrk4E24yn8V0J9WU1rLH_x0uGANpH_UetNHoymUOK0M-TKdd1VeFd_Jz2tPl6qpamEwkgC0-fho5V2u4ipP9fw1LXkBASpP2vec-3URze3W5yF-lUGQDh8s"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-surface-canvas/80 text-[0.625rem] font-bold font-label-mono text-white uppercase">
+            Navegación &amp; Cockpit
+          </div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Soportes &amp; Conectividad</h4>
+<p class="font-body-sm text-body-sm text-secondary">Soportes antivibración con absorción de impactos para proteger las cámaras de teléfonos modernos y cargadores rápidos.</p>
+</div>
+</div>
+<!-- Option 4: Setup Trabajo & Flota -->
+<div class="p-4 rounded-2xl bg-surface-panel-elevated shadow-md flex flex-col gap-3 group">
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-canvas relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Yamaha motorcycle customized for professional courier and delivery services with reinforced rear platform, high visibility reflective stripes, and durable insulated delivery storage box" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbA7pnypfz2OtFZZ9fSiV_DuMoauL2MtcSbR0f5NziZa-Oa3YlND6Ww3xiv8G-wGob-5N9sp9J1EzpkxGRpnygCmoAd3hWrVIehyhO9kONZOkBoDvg5qlOu3UVJf6G9BvPNJrWLNFArF3qNXOIoQLkNjCKEPa2288W53_DBaPqR9AG-ept7IiP9J7FWJAyRFoUhrurY67O4nSFBVyrWg7jGP06bLcf28QJDioe2P0"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-surface-canvas/80 text-[0.625rem] font-bold font-label-mono text-white uppercase">
+            Uso Severo &amp; Reparto
+          </div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Kits para Trabajo Pesado</h4>
+<p class="font-body-sm text-body-sm text-secondary">Configuraciones optimizadas para logística, delivery de alta demanda y jornadas extensas en ruta.</p>
+</div>
+</div>
+</div>
+<!-- Personalization CTA -->
+<a class="w-full py-4 rounded-full bg-white text-surface-canvas font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-xl active:scale-[0.98] transition-transform" href="https://wa.me/?text=Hola%20Motopart%20Toto,%20quiero%20personalizar%20mi%20motocicleta%20Yamaha" target="_blank">
+<span class="material-symbols-outlined text-primary-container text-2xl">tune</span>
+<span>Personaliza tu motocicleta aquí</span>
+</a>
+</section>
+<!-- 4. SOLUCIONES INSTITUCIONALES (Corporativo & Gobiernos) -->
+<section class="py-10 px-5 bg-surface-canvas flex flex-col gap-6">
+<div class="p-6 rounded-3xl bg-gradient-to-br from-surface-panel-elevated via-surface-panel to-surface-canvas flex flex-col gap-5 shadow-2xl relative overflow-hidden">
+<!-- Tactical Accent Glow -->
+<div class="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-primary-container/15 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-primary-container text-white text-[0.6875rem] font-bold tracking-widest uppercase">
+          División Institucional
+        </span>
+<span class="material-symbols-outlined text-secondary text-2xl">local_police</span>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-white uppercase tracking-tight">
+          Flotas Operativas &amp; Patrullaje
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+          Suministro y preparación integral para Serenazgo, Policía Nacional, empresas de seguridad e instituciones públicas y privadas en todo el país.
+        </p>
+</div>
+<!-- Tactical Image Banner -->
+<div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Line of official Yamaha police and emergency patrol motorcycles equipped with flashing LED lightbars, sirens, high visibility decals, and tactical rear storage boxes in front of a modern civic authority building" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP_PjXkd7DCvgpj-5zf97iroRM4O7dnQRz8UymKhO0Xct13sWlgA-7HvqgLDyJkB4xjCUFJlNAxaaAkVKuiImlTwA_1_PIeGYVENCKnw2A3yu_s6fP0Dj2IEsmPw6Y5hmjYhY67JAPZjIUcIeip9OQ0gT6tv8_3oHoyNHbkQHE9MniBXsqxze1r8i6QzvwKMkfeos2wryCqbSRNZmfVcwKaB4Ccr4cS77MsfxJFkQ"/>
+</div>
+<!-- Institutional Features -->
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl flex-shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-title-editorial text-white uppercase">Equipamiento Homologado</span>
+<span class="font-body-sm text-body-sm text-secondary">Sirenas policiales de alto decibel, circulinas LED multipatrón y defensas perimétricas reforzadas.</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl flex-shrink-0 mt-0.5">engineering</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-title-editorial text-white uppercase">Ingeniería a la Medida</span>
+<span class="font-body-sm text-body-sm text-secondary">Adaptación técnica estricta a los términos de referencia y bases de licitación de cada entidad.</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl flex-shrink-0 mt-0.5">handshake</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-title-editorial text-white uppercase">Soporte Postventa de Flota</span>
+<span class="font-body-sm text-body-sm text-secondary">Planes de mantenimiento programado y suministro constante de repuestos originales asegurado.</span>
+</div>
+</div>
+</div>
+<a class="w-full py-4 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(230,0,18,0.4)] active:scale-[0.98] transition-transform" href="https://wa.me/?text=Deseo%20solicitar%20una%20reuni%C3%B3n%20para%20Cotizaci%C3%B3n%20Institucional%20de%20Flota" target="_blank">
+<span class="material-symbols-outlined text-xl">domain</span>
+<span>Solicitar Cotización Institucional</span>
+</a>
+<p class="font-label-mono text-[0.625rem] text-secondary text-center tracking-wider uppercase">
+        Atención especializada a gestores de adquisiciones y administradores de flotas.
+      </p>
+</div>
+</section>
+<!-- 5. PROMOCIONES Y CAMPAÑAS ACTIVAS -->
+<section class="py-10 px-5 bg-surface-panel flex flex-col gap-5">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary-container rounded-full"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Oportunidades Exclusivas</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+        Promociones del Mes
+      </h2>
+</div>
+<!-- High Impact Promo Card -->
+<div class="p-6 rounded-2xl bg-gradient-to-br from-primary-container/20 via-surface-panel-elevated to-surface-container-low flex flex-col gap-4 relative overflow-hidden shadow-xl">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-white text-surface-canvas font-label-mono text-label-mono font-bold tracking-wider uppercase">
+          Campaña Activa
+        </span>
+<span class="font-label-mono text-[0.6875rem] text-primary tracking-widest uppercase font-bold">Vigencia Limitada</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm font-extrabold text-white uppercase leading-snug">
+          Combo Protección Total
+        </h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed">
+          Con la adquisición de tu motocicleta en Motopart Toto durante este mes, recibe un <strong class="text-white">Bono de Equipamiento Oficial</strong> con casco certificado y mantenimiento inicial bonificado.
+        </p>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2">
+<div class="p-3 rounded-xl bg-surface-panel/80 flex flex-col items-center text-center gap-1">
+<span class="material-symbols-outlined text-primary text-2xl">sports_motorsports</span>
+<span class="font-title-editorial text-[0.75rem] text-white uppercase font-bold">Casco Integral</span>
+<span class="font-label-mono text-[0.625rem] text-secondary uppercase">Certificación ECE</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-panel/80 flex flex-col items-center text-center gap-1">
+<span class="material-symbols-outlined text-primary text-2xl">build_circle</span>
+<span class="font-title-editorial text-[0.75rem] text-white uppercase font-bold">Mano de Obra 100%</span>
+<span class="font-label-mono text-[0.625rem] text-secondary uppercase">1er Mantenimiento</span>
+</div>
+</div>
+<a class="w-full py-3.5 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm text-center flex items-center justify-center gap-2 hover:bg-racing-red-hover transition-colors shadow-md" href="https://wa.me/?text=Hola%20Motopart%20Toto,%20quiero%20consultar%20por%20la%20promoci%C3%B3n%20Combo%20Protecci%C3%B3n%20Total" target="_blank">
+<span class="material-symbols-outlined text-xl">loyalty</span>
+<span>Consultar Promoción Vía WhatsApp</span>
+</a>
+<span class="font-label-mono text-[0.625rem] text-secondary/80 text-center tracking-wider uppercase">
+        *Aplican términos y condiciones. Consulta modelos participantes en tienda física.
+      </span>
+</div>
+</section>
+<!-- 6. REPUESTOS, LUBRICANTES Y ACCESORIOS YAMALUBE -->
+<section class="py-10 px-5 bg-surface-canvas flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary-container rounded-full"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Original Equipment &amp; Care</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+        Repuestos &amp; Yamalube
+      </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+        Mantén la pureza mecánica y confiabilidad con componentes genuinos diseñados por los mismos ingenieros que crearon tu moto.
+      </p>
+</div>
+<!-- 3 Core Categories -->
+<div class="flex flex-col gap-4">
+<!-- Category 1: Repuestos Originales -->
+<div class="p-4 rounded-2xl bg-surface-panel flex items-center gap-4 shadow-sm">
+<div class="w-24 h-24 rounded-xl overflow-hidden bg-surface-container-lowest flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Genuine Yamaha motorcycle replacement parts including brake calipers, sprockets, timing chains, and filters in authentic Yamaha blue packaging on clean dark slate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAstaozgX3rJHp6XA_WR8U1NFyCAKAWaFkicM2eLWCfKKvq6f0hV-8-VrsR6pmQmN7bvgqjJEbupFGs1T4x5O86-8a2t32L3dGosayfssfvyMsDXva3bFUBFKadumr2nTvjeYde9c2CtjapAXaKJLLk2JmNlHJJqtwSTHo77dnZ4SfyD_aH_rOvPhchuRWw1-l4sTTrCVgClBIb7H-3CiD0IyD9-34h_B0geaLMuCM"/>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-[0.625rem] text-primary uppercase font-bold">100% Genuinos</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Repuestos Originales</h4>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">Pastillas, filtros, kits de arrastre y componentes de motor con sello de fábrica.</p>
+</div>
+</div>
+<!-- Category 2: Yamalube -->
+<div class="p-4 rounded-2xl bg-surface-panel flex items-center gap-4 shadow-sm">
+<div class="w-24 h-24 rounded-xl overflow-hidden bg-surface-container-lowest flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bottles of official Yamalube 4T synthetic motorcycle engine oil and chain lubricant canisters arranged on a reflective dark carbon workshop table with sharp highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVVzcr0q1BHz3BXZCx03sCbMWzCw3bQulUhcgUe6WlcLLD1-22Ip8jSRtDKhKOkdZRXlo0HiT4VvYP-qupenIfEemECOc5xaoFcMGmjj3zQfQ1XzymIo0WYRn8qYrnKq_EXSuC3TbH4NClG8_8_63kvU4FwYMQjdrt25TiUDb5SLxHc-s6dxC7Y7kM2U6s8HIhr18_Vu7NxrsGQqmQwWDvNdq86RkiyeDNf98kWis"/>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-[0.625rem] text-primary uppercase font-bold">Protección Máxima</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Aceites Yamalube</h4>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">Formulado específicamente para los motores Yamaha. Reducción de fricción y durabilidad extrema.</p>
+</div>
+</div>
+<!-- Category 3: Equipamiento para el Motociclista -->
+<div class="p-4 rounded-2xl bg-surface-panel flex items-center gap-4 shadow-sm">
+<div class="w-24 h-24 rounded-xl overflow-hidden bg-surface-container-lowest flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="High-end motorcycle protective riding gear including aerodynamic full-face helmet with tinted visor, leather gloves with carbon knuckle guards, and armored textile jacket on sleek dark mannequin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxQ2EsGJ2iKFcRl2UxhMkIrEVp13ymllqdmlOLo_IuLu_8mjiw18b25uWXaQpoBBBDYSD_rg_bv1UTCCuup8_blPBGX6Hoao5qFNpTAyMsUd2vGRuNOZZelX45BK1BpblyVsvI0g_JSYJtWmQUnUU9y7AkwYPkzI_uoaSemofb9_yAVPM6eGkQH6SKfDDXxrSIlpX25hlet_mJBoLQv2OKw02ILMVi-aa5vwgTE6E"/>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-[0.625rem] text-primary uppercase font-bold">Seguridad Conductor</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Accesorios &amp; Rider Gear</h4>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">Cascos certificados DOT/ECE, guantes con protecciones de carbono y chaquetas ventiladas.</p>
+</div>
+</div>
+</div>
+<a class="w-full py-3.5 rounded-full bg-surface-panel-elevated hover:bg-surface-container-high text-white font-title-editorial text-title-editorial text-center flex items-center justify-center gap-2 transition-colors" href="https://wa.me/?text=Hola%20Motopart%20Toto,%20necesito%20cotizar%20un%20repuesto%20original%20o%20Yamalube" target="_blank">
+<span class="material-symbols-outlined text-primary text-xl">inventory_2</span>
+<span>Consultar Catálogo de Repuestos</span>
+</a>
+</section>
+<!-- 7. SERVICIO TÉCNICO Y TALLER ESPECIALIZADO -->
+<section class="py-10 px-5 bg-surface-panel flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary-container rounded-full"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Taller Autorizado Yamaha</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+        Servicio Técnico Certificado
+      </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+        Herramientas de diagnóstico digital computarizado, calibración precisa y mecánicos entrenados bajo estándares directos de fábrica.
+      </p>
+</div>
+<!-- High End Workshop Banner -->
+<div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-surface-container-lowest shadow-md">
+<img class="w-full h-full object-cover" data-alt="Immaculate, surgical modern Yamaha authorized motorcycle workshop bay with a certified technician diagnosing a high performance motorcycle using digital diagnostic tools, clean tool chests, ambient spotlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2YocaxXxt8zejJ74Orx0CZDrBwm6AT-g_X5TU1koI69zepvgh91Alw3sTVC5mk6cN5WM2Ba4OcKAsfgv9fSMDUP2cqvs2zmyRM30x19L53nNp-plcBtxGQvywsOgEtXhMdZytDvS9BylwOWP3ila_c2LYWiVY3ulB8_Ov5OrDZhgpMDWauEUIeNhB6dqNM6ol6icwXbwFxPSQwv9CUspH9SV8QQ37nm_E1pfURI"/>
+</div>
+<!-- Service Badges -->
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3.5 rounded-xl bg-surface-panel-elevated flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">tune</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-[0.8125rem] text-white uppercase font-bold">Diagnóstico Digital</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Escáner Yamaha YDT oficial</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-panel-elevated flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">calendar_month</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-[0.8125rem] text-white uppercase font-bold">Mantenimiento</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Preventivo y correctivo</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-panel-elevated flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">security</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-[0.8125rem] text-white uppercase font-bold">Garantía Activa</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Sellado de libro oficial</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-panel-elevated flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">speed</span>
+<div class="flex flex-col">
+<span class="font-title-editorial text-[0.8125rem] text-white uppercase font-bold">Afinamiento</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Inyección y frenos ABS</span>
+</div>
+</div>
+</div>
+<!-- Booking CTA -->
+<div class="flex flex-col gap-2 pt-1">
+<a class="w-full py-4 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(230,0,18,0.35)] active:scale-[0.98] transition-transform" href="https://wa.me/?text=Hola%20Motopart%20Toto,%20deseo%20agendar%20una%20cita%20en%20el%20taller%20t%C3%A9cnico" target="_blank">
+<span class="material-symbols-outlined text-xl">build_circle</span>
+<span>Agendar Cita en Taller</span>
+</a>
+<span class="font-label-mono text-[0.625rem] text-secondary text-center tracking-wider uppercase">
+        Horario de Taller: Lunes a Sábado de 8:30 AM a 6:00 PM
+      </span>
+</div>
+</section>
+<!-- 8. EXPERIENCIAS Y COMUNIDAD YAMAHA -->
+<section class="py-10 px-5 bg-surface-canvas flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary-container rounded-full"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Comunidad Oficial</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+        Experiencias &amp; Lifestyle
+      </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+        Más que una motocicleta, una hermandad apasionada por la libertad sobre dos ruedas.
+      </p>
+</div>
+<!-- Editorial Community Mosaic -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Mosaic Item 1: Entrega de moto -->
+<div class="relative aspect-square rounded-2xl overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Happy customer taking delivery of a brand new Yamaha motorcycle inside a modern showroom, smiling with the dealership handover specialist, celebratory atmosphere with a big red bow on the bike" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4cZ1Glsl4ltVaw9Rdfow2Dwb9WQOPEYQcePoRNPs-X5dlAy_uR6mFBSgwADgsKFEibKWVpm7oAHi07Yvwc5dDy0wauT_4ysmrO3qjx6xpEj2lDnlCYbHff2uVjGIEhmA0cqRlacwpKFbrVp6h4XmPa5UHq-FDSCo6m5gBokvYGI81HYkOT0d_XbYgEVVjkWDZhproXtXUxxL_xSA91QD7455n1dGJWYf9hlbrNYo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-canvas/90 via-transparent to-transparent flex items-end p-3">
+<span class="font-label-mono text-[0.625rem] text-white uppercase font-bold tracking-wider">Entregas de Ensueño</span>
+</div>
+</div>
+<!-- Mosaic Item 2: Ruta en grupo -->
+<div class="relative aspect-square rounded-2xl overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Group of diverse motorcycle riders on modern Yamaha street and adventure bikes riding along a scenic coastal highway at sunset, road trip camaraderie and motion blur of the road" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxboSgDL_is5hIfVfPJHZaaC-D6xFss1cNE-8hl5axRrWiKH74TC93a27Ji7p78QJNW7qPQaytnPL3ZwsLIrTrf56Ek7frysuUIy50DD198svkQQdKD78dLgVYVFuu7NGsZ-LHePLJhY_rSJ_OI060Z-SeaJ1Yw3yi3ujGuymk3nSU7JCYbe3oPe1HuFoEdvKGJIyr-bhqZ55bzOXVS-2EXzKU1zrCeRxuBCKOZus"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-canvas/90 via-transparent to-transparent flex items-end p-3">
+<span class="font-label-mono text-[0.625rem] text-white uppercase font-bold tracking-wider">Rutas de Fin de Semana</span>
+</div>
+</div>
+<!-- Mosaic Item 3: Track Day -->
+<div class="col-span-2 relative aspect-[16/8] rounded-2xl overflow-hidden bg-surface-container-low group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Track day racing event organized by Yamaha dealer with track-ready motorcycles lined up on pit lane asphalt, riders in professional racing suits, high octane racetrack atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxcT3Fyp7nKG_HcahPUkta3RGo7FjpMFPPnDzfm2GaNONgauj_dDPT6ANqweUHss3kLNuV43sEyUQHSR4wxC4GB1ft6KuzWnfSV0Q7sz15OEdSM5Nk9TkT0GTwVlpwV6exCzUyftx3xj3G4r3cunfg2hWMGno4v0LrduA1sDgQMfJbQnF65-Ul9EweFCU8gmhpMAOFuFSRcvXhC1ODDWyzoD20t6pMnSzp4DAznpw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-canvas/90 via-transparent to-transparent flex items-end p-4">
+<div class="flex flex-col">
+<span class="font-label-mono text-[0.6875rem] text-primary uppercase font-bold tracking-widest">Test Rides &amp; Track Days</span>
+<span class="font-headline-sm text-headline-sm font-bold text-white uppercase">Siente la Adrenalina R-World</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. ACTUALIDAD Y REDES SOCIALES -->
+<section class="py-10 px-5 bg-surface-panel flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-primary uppercase tracking-widest">En Conexión</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-white uppercase">Redes Motopart Toto</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse"></span>
+<span class="font-label-mono text-[0.6875rem] text-secondary uppercase font-semibold">Feed en Vivo</span>
+</div>
+</div>
+<!-- Social Mini Cards -->
+<div class="grid grid-cols-2 gap-3">
+<!-- TikTok Highlight -->
+<a class="p-4 rounded-2xl bg-surface-panel-elevated flex flex-col gap-3 group active:scale-95 transition-transform" href="https://www.tiktok.com/" target="_blank">
+<div class="w-10 h-10 rounded-full bg-surface-canvas flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">play_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-editorial text-title-editorial text-white uppercase font-bold">TikTok</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Walkarounds, reviews de escapes y unboxing de motos nuevas.</span>
+</div>
+<span class="font-label-mono text-[0.625rem] text-primary uppercase tracking-wider font-bold mt-auto flex items-center gap-1">
+<span>Ver videos</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</span>
+</a>
+<!-- Facebook Highlight -->
+<a class="p-4 rounded-2xl bg-surface-panel-elevated flex flex-col gap-3 group active:scale-95 transition-transform" href="https://www.facebook.com/" target="_blank">
+<div class="w-10 h-10 rounded-full bg-surface-canvas flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">thumb_up</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-editorial text-title-editorial text-white uppercase font-bold">Facebook</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Eventos, transmisiones en vivo y promociones exclusivas.</span>
+</div>
+<span class="font-label-mono text-[0.625rem] text-primary uppercase tracking-wider font-bold mt-auto flex items-center gap-1">
+<span>Seguir página</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</span>
+</a>
+</div>
+</section>
+<!-- 10. NOSOTROS Y CONTACTO INTEGRADO -->
+<section class="py-10 px-5 bg-surface-canvas flex flex-col gap-6">
+<div class="p-6 rounded-3xl bg-surface-panel flex flex-col gap-5 shadow-lg">
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-primary">Concesionario Autorizado</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold tracking-tight uppercase">
+          Motopart Toto
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+          Somos el punto de encuentro definitivo para los amantes del mundo Yamaha. Respaldados por la garantía oficial de la marca y guiados por el principio japonés del <em>Kando</em>: crear emociones profundas y satisfacción inigualable.
+        </p>
+</div>
+<!-- Quick Info Points -->
+<div class="flex flex-col gap-3 pt-2">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container flex-shrink-0">
+<span class="material-symbols-outlined text-lg">schedule</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-editorial text-[0.8125rem] text-white uppercase">Horario Showroom</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Lunes a Sábado: 8:30 AM – 7:30 PM | Domingos con previa cita</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container flex-shrink-0">
+<span class="material-symbols-outlined text-lg">storefront</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-editorial text-[0.8125rem] text-white uppercase">Showroom Principal</span>
+<span class="font-body-sm text-[0.75rem] text-secondary">Exhibición completa de modelos, boutique de accesorios y repuestos</span>
+</div>
+</div>
+</div>
+<!-- Action Direct WhatsApp -->
+<a class="w-full py-4 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-[0_6px_28px_rgba(230,0,18,0.35)] active:scale-[0.98] transition-transform" href="https://wa.me/?text=Hola%20Motopart%20Toto,%20deseo%20comunicarme%20con%20un%20asesor%20comercial" target="_blank">
+<span class="material-symbols-outlined text-xl">headset_mic</span>
+<span>Hablar con un Asesor Yamaha</span>
+</a>
+</div>
+</section>
+</div>
+<script>
+  // Filter Interactive Logic for Showroom
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const bikeCards = document.querySelectorAll('.bike-card');
+
+    if (filterBtns.length && bikeCards.length) {
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Toggle UI state
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-white', 'text-surface-canvas', 'font-bold');
+            b.classList.add('bg-surface-panel-elevated', 'text-secondary');
+          });
+          btn.classList.remove('bg-surface-panel-elevated', 'text-secondary');
+          btn.classList.add('bg-white', 'text-surface-canvas', 'font-bold');
+
+          const segment = btn.getAttribute('data-segment');
+
+          bikeCards.forEach(card => {
+            if (segment === 'all' || card.getAttribute('data-segment') === segment) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    }
+  });
+</script><footer class="w-full mt-12 bg-surface-panel px-6 py-10 flex flex-col gap-6"><div class="flex flex-col gap-2"><span class="font-label-mono text-label-mono tracking-widest text-primary-container uppercase">Mantra Oficial</span><h3 class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase">Evolucionamos Contigo</h3><p class="font-body-sm text-body-sm text-secondary">Ingeniería de vanguardia, precisión japonesa y respaldo certificado Yamaha en cada trayecto.</p></div><div class="flex flex-col gap-3"><span class="font-label-mono text-label-mono text-secondary uppercase">Canales Verificados</span><div class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-primary-container">location_on</span><span>Lima, Perú • Concesionario Principal</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-primary-container">call</span><span>+51 (01) 987-654-321</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-primary-container">mail</span><span>atencion@motoparttoto.pe</span></div></div></div><div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-1.5"><span class="font-label-mono text-[0.625rem] tracking-wider text-secondary uppercase">Aviso Legal</span><p class="font-body-sm text-[0.6875rem] text-secondary leading-relaxed">MOTOPART TOTO S.A.C. es concesionario autorizado exclusivo de Yamaha Motor del Perú S.A. Todos los logotipos, emblemas e imágenes de modelos son marcas registradas de Yamaha Motor Co., Ltd.</p></div></footer></main><a aria-label="WhatsApp Flotante" class="fixed bottom-24 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_8px_32px_rgba(37,211,102,0.4)] transition-transform active:scale-95" href="https://wa.me/" target="_blank"><span class="material-symbols-outlined text-3xl">chat</span></a><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_-2px_16px_rgba(0,0,0,0.6)]" data-active-classes="text-primary-container font-bold"><div class="flex justify-around items-center h-16 px-2"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[3rem] h-12 transition-colors text-primary-container font-bold" data-path="inicio" href="#"><span class="material-symbols-outlined text-2xl">home</span><span class="font-label-mono text-[0.625rem] tracking-wider uppercase">Inicio</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[3rem] h-12 text-secondary transition-colors" data-path="motocicletas" href="#"><span class="material-symbols-outlined text-2xl">two_wheeler</span><span class="font-label-mono text-[0.625rem] tracking-wider uppercase">Motos</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[3rem] h-12 text-secondary transition-colors" data-path="repuestos-y-accesorios" href="#"><span class="material-symbols-outlined text-2xl">settings</span><span class="font-label-mono text-[0.625rem] tracking-wider uppercase">Repuestos</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[3rem] h-12 text-secondary transition-colors" data-path="servicio-tecnico" href="#"><span class="material-symbols-outlined text-2xl">build_circle</span><span class="font-label-mono text-[0.625rem] tracking-wider uppercase">Taller</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[3rem] h-12 text-secondary transition-colors" data-path="contacto" href="#"><span class="material-symbols-outlined text-2xl">contact_support</span><span class="font-label-mono text-[0.625rem] tracking-wider uppercase">Contacto</span></a></div></nav><script>const t=document.getElementById('drawer-trigger');const c=document.getElementById('drawer-close');const d=document.getElementById('mobile-drawer');if(t&&c&&d){t.onclick=()=>d.classList.add('active');c.onclick=()=>d.classList.remove('active');document.querySelectorAll('.drawer-link').forEach(l=>l.onclick=()=>d.classList.remove('active'));}</script></body></html>

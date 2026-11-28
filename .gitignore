@@ -1,0 +1,33 @@
+# Entorno local: instalación completa de WordPress (no es código del proyecto)
+/local/
+
+# Secretos y configuración de servidor
+wp-config.php
+.env
+.env.*
+*.pem
+*.key
+
+# Distribución: binarios pesados
+/dist/*.zip
+/dist/*.sql
+/dist/*.tar.gz
+
+# Temporales
+/.tmp/
+*.log
+*.bak
+
+# Referencias pesadas (los .mhtml son capturas completas de sitios)
+/references/*.mhtml
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencias
+node_modules/
+vendor/
+__pycache__/
+*.pyc
