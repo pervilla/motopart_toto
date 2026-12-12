@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function motopart_paletas_disponibles() {
 	return array(
-		'actual' => 'Actual (grafito y rojo)',
-		'a'      => 'A · Corporativo claro',
+		'a'      => 'A · Corporativo claro (predeterminada)',
 		'b'      => 'B · Azul nocturno',
 		'c'      => 'C · Claro con rojo',
+		'actual' => 'Oscuro (legado · grafito y rojo)',
 	);
 }
 
@@ -32,7 +32,7 @@ function motopart_paletas_disponibles() {
  * @return string
  */
 function motopart_paleta_actual() {
-	$paleta    = (string) motopart_opt( 'paleta', 'actual' );
+	$paleta    = (string) motopart_opt( 'paleta', 'a' );
 	$disponibles = motopart_paletas_disponibles();
 
 	if ( isset( $_GET['paleta'] ) ) {
@@ -43,7 +43,7 @@ function motopart_paleta_actual() {
 		}
 	}
 
-	return array_key_exists( $paleta, $disponibles ) ? $paleta : 'actual';
+	return array_key_exists( $paleta, $disponibles ) ? $paleta : 'a';
 }
 
 /**

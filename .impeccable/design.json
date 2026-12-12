@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: MOTOPART TOTO · Apex Precision",
+  "extensions": {
+    "shadows": [
+      { "name": "shadow-red", "value": "0 10px 32px rgba(230,0,18,0.28)", "purpose": "Halo bajo CTA primario" },
+      { "name": "card-hover", "value": "0 22px 45px rgba(17,21,33,0.12)", "purpose": "Elevación de tarjeta en hover (paleta clara)" }
+    ],
+    "motion": [
+      { "name": "transition-standard", "value": "0.25s cubic-bezier(0.2,0.7,0.2,1)", "purpose": "Hover/foco por defecto en enlaces y botones" }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "768px" },
+      { "name": "desktop", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal de conversión en rojo Yamaha.",
+      "html": "<button class=\"ds-btn-primary\">Cotizar</button>",
+      "css": ".ds-btn-primary{background:#E60012;color:#FFFFFF;border:0;border-radius:999px;padding:0.875rem 2rem;font:600 0.9375rem Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}.ds-btn-primary:hover{background:#FF1A2A;box-shadow:0 10px 32px rgba(230,0,18,.28)}.ds-btn-primary:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria con borde sutil.",
+      "html": "<button class=\"ds-btn-ghost\">Ver modelo</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:#E3E2E8;border:1px solid #323743;border-radius:999px;padding:0.875rem 2rem;font:600 0.9375rem Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .25s,background .25s}.ds-btn-ghost:hover{border-color:#FFFFFF;background:rgba(255,255,255,.05)}"
+    },
+    {
+      "name": "WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Canal de conversión por WhatsApp.",
+      "html": "<a class=\"ds-btn-wa\" href=\"#\">Cotizar por WhatsApp</a>",
+      "css": ".ds-btn-wa{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#07250F;border:0;border-radius:999px;padding:0.875rem 2rem;font:600 0.9375rem Inter,system-ui,sans-serif;text-decoration:none}.ds-btn-wa:hover{filter:brightness(.95)}.ds-btn-wa:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}"
+    },
+    {
+      "name": "Showroom Bike Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta de motocicleta del catálogo.",
+      "html": "<article class=\"ds-bike-card\"><div class=\"ds-bike-card__media\"></div><span class=\"ds-bike-card__tag\">250 CC</span><h3 class=\"ds-bike-card__title\">YZF-R25</h3></article>",
+      "css": ".ds-bike-card{background:#121316;border:1px solid #23262D;border-radius:16px;overflow:hidden;color:#E3E2E8}.ds-bike-card__media{aspect-ratio:720/460;background:linear-gradient(140deg,#1a1c22,#0e0f13)}.ds-bike-card__tag{display:inline-block;background:#E60012;color:#fff;padding:.35rem .75rem;border-radius:999px;font:500 .75rem Inter,system-ui,sans-serif}.ds-bike-card__title{padding:1rem;font:600 1.375rem Montserrat,system-ui,sans-serif;margin:0}.ds-bike-card:hover{box-shadow:0 22px 45px rgba(0,0,0,.35)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de formulario sobre trough oscuro.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Nombre\" />",
+      "css": ".ds-input{background:#0E0F13;color:#E3E2E8;border:1px solid #23262D;border-radius:10px;padding:.75rem 1rem;font:400 1rem Inter,system-ui,sans-serif;width:100%}.ds-input::placeholder{color:#94A3B8}.ds-input:focus-visible{outline:none;border-color:#FFFFFF}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "Header fijo con navegación principal y CTA.",
+      "html": "<header class=\"ds-header\">MOTOPART TOTO</header>",
+      "css": ".ds-header{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;background:rgba(18,19,22,.84);backdrop-filter:blur(20px);border-bottom:1px solid #23262D;color:#E3E2E8;font:600 .9375rem Inter,system-ui,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Apex Precision",
+    "overview": "El sistema traduce la precisión de la ingeniería de competición y la calma editorial de producto premium en un entorno digital disciplinado. Lienzo grafito casi negro, paneles escalonados, blanco óptico para el foco y rojo Yamaha reservado a acciones de conversión.",
+    "keyCharacteristics": [
+      "Dark-first grafito con acento rojo de competición.",
+      "Tipografía Montserrat (títulos) + Inter (cuerpo).",
+      "Formas píldora en CTAs, radios suaves en tarjetas.",
+      "Profundidad por luminosidad y halos, no por sombras duras.",
+      "Tres paletas alternas conmutables (a/b/c)."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Solo hay un acento de conversión por paleta; el resto es neutro.", "section": "colors" }
+    ],
+    "dos": [
+      "Do reservar #E60012 para acciones y acentos.",
+      "Do usar Montserrat en títulos y Inter en cuerpo.",
+      "Do mantener radios píldora en CTAs y badges.",
+      "Do declarar placeholders solo a editores cuando falte recurso confirmado."
+    ],
+    "donts": [
+      "Don't publicar precios, cuotas, stock o sellos no confirmados.",
+      "Don't usar texto #E60012 sobre grafito (4.07:1, no AA).",
+      "Don't recortar el logotipo ni ponerlo sobre fondo oscuro.",
+      "Don't duplicar capas de color; migrar a variables semánticas."
+    ]
+  }
+}

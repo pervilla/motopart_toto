@@ -434,7 +434,7 @@ function motopart_render_fuel_calculator( $post_id ) {
 		<div class="fuel-calculator__grid">
 			<div class="fuel-calculator__field">
 				<span class="fuel-calculator__label">Calcular por</span>
-				<div class="fuel-tabs">
+				<div class="fuel-tabs" role="group" aria-label="Calcular por">
 					<button type="button" class="fuel-tab is-active" data-fuel-mode="distance" aria-pressed="true">Distancia</button>
 					<button type="button" class="fuel-tab" data-fuel-mode="time" aria-pressed="false">Tiempo</button>
 				</div>
@@ -470,7 +470,7 @@ function motopart_render_fuel_calculator( $post_id ) {
 			</label>
 		</div>
 
-		<div class="fuel-results" aria-live="polite">
+		<div class="fuel-results" aria-live="polite" aria-atomic="true">
 			<div class="fuel-result"><span>Combustible</span><strong data-fuel-output="fuel">—</strong></div>
 			<div class="fuel-result"><span>Costo estimado</span><strong data-fuel-output="cost">—</strong></div>
 			<div class="fuel-result"><span>Distancia</span><strong data-fuel-output="distance">—</strong></div>

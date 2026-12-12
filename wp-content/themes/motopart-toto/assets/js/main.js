@@ -4,6 +4,8 @@
 	var drawer = document.querySelector('[data-drawer]');
 	var openButtons = document.querySelectorAll('[data-drawer-open]');
 	var closeButtons = drawer ? drawer.querySelectorAll('[data-drawer-close]') : [];
+	var drawerPanel = drawer ? drawer.querySelector('.drawer__panel') : null;
+	var backgroundRegions = document.querySelectorAll('.site-header, .desktop-rail, .site-main, .site-footer');
 	var lastFocused = null;
 
 	function focusableElements(container) {
@@ -12,19 +14,36 @@
 		);
 	}
 
+	function setDrawerOpen(isOpen) {
+		if (!drawer) {
+			return;
+		}
+
+		drawer.classList.toggle('is-open', isOpen);
+		drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+		document.body.classList.toggle('drawer-open', isOpen);
+
+		openButtons.forEach(function (button) {
+			button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+		});
+
+		// Aísla el resto de la página del foco y los lectores de pantalla.
+		backgroundRegions.forEach(function (region) {
+			if (isOpen) {
+				region.setAttribute('inert', '');
+			} else {
+				region.removeAttribute('inert');
+			}
+		});
+	}
+
 	function openDrawer(trigger) {
 		if (!drawer) {
 			return;
 		}
 
 		lastFocused = trigger || document.activeElement;
-		drawer.classList.add('is-open');
-		drawer.setAttribute('aria-hidden', 'false');
-		document.body.classList.add('drawer-open');
-
-		openButtons.forEach(function (button) {
-			button.setAttribute('aria-expanded', 'true');
-		});
+		setDrawerOpen(true);
 
 		var close = drawer.querySelector('.drawer__close');
 		if (close) {
@@ -37,15 +56,9 @@
 			return;
 		}
 
-		drawer.classList.remove('is-open');
-		drawer.setAttribute('aria-hidden', 'true');
-		document.body.classList.remove('drawer-open');
+		setDrawerOpen(false);
 
-		openButtons.forEach(function (button) {
-			button.setAttribute('aria-expanded', 'false');
-		});
-
-		if (lastFocused) {
+		if (lastFocused && typeof lastFocused.focus === 'function') {
 			lastFocused.focus();
 		}
 	}
@@ -65,17 +78,23 @@
 			link.addEventListener('click', closeDrawer);
 		});
 
-		drawer.addEventListener('keydown', function (event) {
+		// Escucha global: cierra con Escape y atrapa el foco aunque este salga del panel.
+		document.addEventListener('keydown', function (event) {
+			if (!drawer.classList.contains('is-open')) {
+				return;
+			}
+
 			if (event.key === 'Escape') {
+				event.preventDefault();
 				closeDrawer();
 				return;
 			}
 
-			if (event.key !== 'Tab') {
+			if (event.key !== 'Tab' || !drawerPanel) {
 				return;
 			}
 
-			var focusables = focusableElements(drawer.querySelector('.drawer__panel'));
+			var focusables = focusableElements(drawerPanel);
 			if (!focusables.length) {
 				return;
 			}
@@ -159,7 +178,9 @@
 	document.querySelectorAll('[data-color-gallery]').forEach(function (gallery) {
 		var mainImage = gallery.querySelector('[data-color-main]');
 		var nameOutput = gallery.querySelector('[data-color-name]');
+		var statusOutput = gallery.querySelector('[data-color-status]');
 		var options = gallery.querySelectorAll('[data-color-option]');
+		var altBase = gallery.getAttribute('data-color-alt-base') || (mainImage ? mainImage.getAttribute('alt') : '') || '';
 
 		options.forEach(function (option) {
 			option.addEventListener('click', function () {
@@ -170,10 +191,15 @@
 					mainImage.setAttribute('src', image);
 					mainImage.removeAttribute('srcset');
 					mainImage.removeAttribute('sizes');
+					mainImage.setAttribute('alt', name ? altBase + ' en color ' + name : altBase);
 				}
 
 				if (nameOutput && name) {
 					nameOutput.textContent = name;
+				}
+
+				if (statusOutput) {
+					statusOutput.textContent = name ? 'Color seleccionado: ' + name : '';
 				}
 
 				options.forEach(function (item) {
@@ -335,9 +361,16 @@
 			});
 		});
 
+		var inputTimer = null;
+
+		function scheduleUpdate() {
+			window.clearTimeout(inputTimer);
+			inputTimer = window.setTimeout(update, 120);
+		}
+
 		[ distanceInput, timeInput, speedInput, priceInput ].forEach(function (input) {
 			if (input) {
-				input.addEventListener('input', update);
+				input.addEventListener('input', scheduleUpdate);
 			}
 		});
 

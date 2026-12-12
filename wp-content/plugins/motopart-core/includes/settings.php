@@ -260,10 +260,10 @@ function motopart_settings_fields() {
 			'label'       => 'Paleta del sitio',
 			'type'        => 'select',
 			'options'     => array(
-				'actual' => 'Actual (grafito y rojo)',
-				'a'      => 'A · Corporativo claro',
+				'a'      => 'A · Corporativo claro (predeterminada)',
 				'b'      => 'B · Azul nocturno',
 				'c'      => 'C · Claro con rojo',
+				'actual' => 'Oscuro (legado · grafito y rojo)',
 			),
 			'description' => 'Para comparar sin cambiar la configuración, abre cualquier página con ?paleta=a, ?paleta=b o ?paleta=c.',
 		),

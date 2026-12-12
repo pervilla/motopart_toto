@@ -67,7 +67,7 @@ function motopart_settings_defaults() {
 		// Integraciones y consultas.
 		'factiliza_token'          => '',
 		'leads_email'              => '',
-		'paleta'                   => 'actual',
+		'paleta'                   => 'a',
 
 		// SEO.
 		'google_site_verification' => '',

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MOTOPART_THEME_VERSION', '1.1.0' );
+define( 'MOTOPART_THEME_VERSION', '1.2.0' );
 define( 'MOTOPART_THEME_PATH', get_template_directory() );
 define( 'MOTOPART_THEME_URL', get_template_directory_uri() );
 

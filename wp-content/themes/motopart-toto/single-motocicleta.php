@@ -50,7 +50,8 @@ get_header();
 					<?php motopart_breadcrumbs( get_the_title() ); ?>
 
 					<div class="moto-hero__grid">
-						<div class="moto-hero__media" data-color-gallery>
+						<div class="moto-hero__media" data-color-gallery data-color-alt-base="<?php echo esc_attr( get_the_title() ); ?>">
+							<p class="sr-only" role="status" aria-live="polite" data-color-status></p>
 							<?php if ( $image ) : ?>
 								<img data-color-main src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="1440" height="810" />
 							<?php else : ?>

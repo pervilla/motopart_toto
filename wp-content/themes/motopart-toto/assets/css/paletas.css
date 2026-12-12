@@ -28,6 +28,8 @@ body.paleta-b {
 	--paleta-suave: rgba(46, 68, 184, 0.22);
 	--paleta-acento: #e50f17;
 	--paleta-glow: rgba(46, 68, 184, 0.22);
+	--red-ink: #a9b8ff;
+	--text-soft: #c7cdd8;
 	--canvas: #0a0d17;
 	--panel: #111624;
 	--panel-elevated: #182034;
@@ -99,6 +101,14 @@ body.paleta-clara {
 	--red-hover: var(--paleta-primario-hover);
 	--red-soft: var(--paleta-suave);
 	--shadow-red: 0 10px 28px rgba(17, 21, 33, 0.1);
+	/* Tokens semánticos sobre fondo claro */
+	--text-soft: #3d4658;
+	--canvas-deep: #e8edf7;
+	--panel-ink: #f2f5fb;
+	--red-ink: color-mix(in srgb, var(--red) 78%, #000000);
+	--star: #b8860b;
+	--success: #15803d;
+	--success-strong: #166534;
 }
 
 body.paleta-clara h1,
@@ -200,7 +210,7 @@ body.paleta-clara .bike-card__spec {
 
 body.paleta-clara .bike-card__star {
 	background: rgba(17, 21, 33, 0.82);
-	color: #ffd166;
+	color: var(--star);
 }
 
 body.paleta-clara .bike-card:hover {

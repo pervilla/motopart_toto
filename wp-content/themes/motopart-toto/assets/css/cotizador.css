@@ -34,7 +34,7 @@
 	display: flex;
 	align-items: flex-start;
 	gap: 0.6rem;
-	font-size: 0.9rem;
+	font-size: var(--fs-base);
 	color: var(--text);
 }
 
@@ -52,7 +52,7 @@
 	flex-wrap: wrap;
 	gap: 0.45rem;
 	margin: 0;
-	font-size: 0.85rem;
+	font-size: var(--fs-md);
 	color: var(--muted);
 }
 
@@ -91,7 +91,7 @@
 	align-items: center;
 	gap: 0.4rem;
 	flex: 1;
-	font-size: 0.68rem;
+	font-size: var(--fs-xs);
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -106,7 +106,7 @@
 	height: 24px;
 	border: 1px solid var(--line-strong);
 	border-radius: 50%;
-	font-size: 0.72rem;
+	font-size: var(--fs-sm);
 	letter-spacing: 0;
 }
 
@@ -136,7 +136,7 @@
 	margin-bottom: 0.75rem;
 	padding: 0;
 	font-family: var(--font-head);
-	font-size: 0.82rem;
+	font-size: var(--fs-sm2);
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
@@ -151,7 +151,7 @@
 }
 
 .cotizador__field label {
-	font-size: 0.72rem;
+	font-size: var(--fs-sm);
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
@@ -169,7 +169,7 @@
 	border: 1px solid var(--line-strong);
 	border-radius: var(--radius-sm);
 	font: inherit;
-	font-size: 0.95rem;
+	font-size: var(--fs-base2);
 	color: var(--text);
 	transition: border-color var(--transition), box-shadow var(--transition);
 }
@@ -221,13 +221,13 @@
 
 .cotizador__hint {
 	margin: 0;
-	font-size: 0.78rem;
+	font-size: var(--fs-sm);
 	color: var(--muted);
 }
 
 .cotizador__hint.is-ok::before {
 	content: "✓ ";
-	color: #22c55e;
+	color: var(--success);
 	font-weight: 700;
 }
 
@@ -265,7 +265,7 @@
 	padding: 0.6rem 1rem;
 	border: 1px solid var(--line-strong);
 	border-radius: var(--radius-pill);
-	font-size: 0.78rem;
+	font-size: var(--fs-sm);
 	font-weight: 600;
 	color: var(--text);
 	cursor: pointer;
@@ -292,7 +292,7 @@
 	display: flex;
 	align-items: flex-start;
 	gap: 0.6rem;
-	font-size: 0.85rem;
+	font-size: var(--fs-md);
 	font-weight: 400;
 	letter-spacing: 0;
 	text-transform: none;
@@ -334,13 +334,13 @@
 	border: 1px solid var(--red);
 	border-radius: var(--radius-sm);
 	background: var(--red-soft);
-	font-size: 0.85rem;
+	font-size: var(--fs-md);
 	color: var(--text);
 }
 
 .cotizador__legal {
 	margin: 1rem 0 0;
-	font-size: 0.72rem;
+	font-size: var(--fs-sm);
 	color: var(--muted);
 }
 
@@ -370,7 +370,7 @@
 
 .cotizador__success h3 {
 	margin: 0;
-	font-size: clamp(1.5rem, 3vw, 2rem);
+	font-size: var(--fs-quote);
 }
 
 .cotizador__success p {

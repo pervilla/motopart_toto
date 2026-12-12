@@ -11,16 +11,16 @@
 			"custom": true,
 			"customGradient": true,
 			"palette": [
-				{ "slug": "canvas", "color": "#0B0C10", "name": "Negro grafito" },
-				{ "slug": "panel", "color": "#121316", "name": "Panel" },
-				{ "slug": "panel-elevated", "color": "#1A1C22", "name": "Panel elevado" },
-				{ "slug": "line", "color": "#23262D", "name": "Línea sutil" },
-				{ "slug": "line-strong", "color": "#323743", "name": "Línea interactiva" },
-				{ "slug": "text", "color": "#E3E2E8", "name": "Texto" },
-				{ "slug": "muted", "color": "#94A3B8", "name": "Texto secundario" },
+				{ "slug": "canvas", "color": "#FFFFFF", "name": "Blanco" },
+				{ "slug": "panel", "color": "#F5F7FC", "name": "Panel" },
+				{ "slug": "panel-elevated", "color": "#FFFFFF", "name": "Panel elevado" },
+				{ "slug": "line", "color": "#E3E7EF", "name": "Línea sutil" },
+				{ "slug": "line-strong", "color": "#C9D1E0", "name": "Línea interactiva" },
+				{ "slug": "text", "color": "#111521", "name": "Texto" },
+				{ "slug": "muted", "color": "#59637A", "name": "Texto secundario" },
 				{ "slug": "white", "color": "#FFFFFF", "name": "Blanco" },
-				{ "slug": "racing-red", "color": "#E60012", "name": "Rojo Yamaha" },
-				{ "slug": "racing-red-hover", "color": "#FF1A2A", "name": "Rojo Yamaha hover" }
+				{ "slug": "brand-blue", "color": "#26348C", "name": "Azul corporativo" },
+				{ "slug": "brand-red", "color": "#E50F17", "name": "Rojo acento" }
 			]
 		},
 		"typography": {
@@ -65,8 +65,8 @@
 	},
 	"styles": {
 		"color": {
-			"background": "#0B0C10",
-			"text": "#E3E2E8"
+			"background": "#FFFFFF",
+			"text": "#111521"
 		},
 		"typography": {
 			"fontFamily": "var:preset|font-family|inter",
@@ -75,7 +75,7 @@
 		},
 		"elements": {
 			"link": {
-				"color": { "text": "#E60012" },
+				"color": { "text": "#26348C" },
 				"typography": { "textDecoration": "none" }
 			},
 			"h1": {
@@ -98,7 +98,7 @@
 			},
 			"button": {
 				"color": {
-					"background": "#E60012",
+					"background": "#26348C",
 					"text": "#FFFFFF"
 				},
 				"border": { "radius": "9999px" },
@@ -107,11 +107,11 @@
 		},
 		"blocks": {
 			"core/group": {
-				"color": { "background": "#0B0C10", "text": "#E3E2E8" }
+				"color": { "background": "#FFFFFF", "text": "#111521" }
 			},
 			"core/quote": {
-				"color": { "text": "#FFFFFF" },
-				"border": { "color": "#E60012", "width": "0 0 0 3px" }
+				"color": { "text": "#111521" },
+				"border": { "color": "#E50F17", "width": "0 0 0 3px" }
 			}
 		}
 	}

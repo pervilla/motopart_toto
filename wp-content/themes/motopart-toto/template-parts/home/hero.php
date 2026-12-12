@@ -39,11 +39,10 @@ $hero_modifier = $video_url ? ' hero--video' : ( $poster ? ' hero--poster' : ' h
 		<?php if ( $video_url ) : ?>
 			<video
 				class="hero__video"
-				autoplay
 				muted
 				loop
 				playsinline
-				preload="metadata"
+				preload="none"
 				<?php echo $poster ? 'poster="' . esc_url( $poster ) . '"' : ''; ?>
 				aria-hidden="true"
 				data-hero-video
@@ -52,7 +51,7 @@ $hero_modifier = $video_url ? ' hero--video' : ( $poster ? ' hero--poster' : ' h
 				<source src="<?php echo esc_url( $video_url ); ?>" type="video/mp4" />
 			</video>
 		<?php elseif ( $poster ) : ?>
-			<img class="hero__poster" src="<?php echo esc_url( $poster ); ?>" alt="" width="1920" height="1080" />
+			<img class="hero__poster" src="<?php echo esc_url( $poster ); ?>" alt="" width="1920" height="1080" fetchpriority="high" />
 		<?php else : ?>
 			<div class="hero__placeholder" aria-hidden="true"></div>
 		<?php endif; ?>
