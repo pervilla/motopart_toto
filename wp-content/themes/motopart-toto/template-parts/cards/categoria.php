@@ -9,6 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( isset( $args['term'] ) ) {
+	$term = $args['term'];
+}
+
 if ( empty( $term ) || ! $term instanceof WP_Term ) {
 	return;
 }

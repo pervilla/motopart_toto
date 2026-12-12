@@ -76,6 +76,11 @@
 	--header-h: 72px;
 	--shadow-red: 0 10px 32px color-mix(in srgb, var(--red) 28%, transparent);
 	--transition: 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--dur-fast: 160ms;
+	--dur-ui: 250ms;
+	--dur-reveal: 550ms;
 }
 
 *,
@@ -1087,7 +1092,7 @@ button {
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
-	color: var(--white);
+	color: var(--text);
 }
 
 .category-card__count {
@@ -1359,6 +1364,7 @@ button {
 .tag-list--light li {
 	background: color-mix(in srgb, var(--white) 5%, transparent);
 	border-color: color-mix(in srgb, var(--white) 18%, transparent);
+	color: var(--white);
 }
 
 .meta-list {
@@ -1383,7 +1389,7 @@ button {
 }
 
 .meta-list strong {
-	color: var(--white);
+	color: var(--text);
 	font-weight: 600;
 	text-align: right;
 }
@@ -1561,10 +1567,11 @@ button {
 
 .institutional__panel {
 	padding: 1.75rem;
-	background: rgba(26, 28, 34, 0.8);
-	border: 1px solid var(--line-strong);
+	background: color-mix(in srgb, var(--scrim-ink) 85%, transparent);
+	border: 1px solid color-mix(in srgb, var(--white) 16%, transparent);
 	border-radius: var(--radius-lg);
 	backdrop-filter: blur(12px);
+	color: var(--white);
 }
 
 .institutional__label {
@@ -1573,13 +1580,13 @@ button {
 	font-weight: 700;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--muted);
+	color: color-mix(in srgb, var(--white) 74%, transparent);
 }
 
 .institutional__note {
 	margin: 1.1rem 0 0;
 	font-size: var(--fs-sm);
-	color: var(--muted);
+	color: color-mix(in srgb, var(--white) 74%, transparent);
 }
 
 /* --------------------------------------------------------------------------
@@ -2171,7 +2178,7 @@ button {
 	margin: 1.5rem 0;
 	padding: 0.5rem 0 0.5rem 1.25rem;
 	border-left: 3px solid var(--red);
-	color: var(--white);
+	color: var(--text);
 	font-style: italic;
 }
 
@@ -2295,7 +2302,7 @@ button {
 }
 
 .color-picker__label strong {
-	color: var(--white);
+	color: var(--text);
 }
 
 .color-swatches {
@@ -2454,7 +2461,7 @@ button {
 	font-family: var(--font-head);
 	font-size: var(--fs-base2);
 	font-weight: 700;
-	color: var(--white);
+	color: var(--text);
 }
 
 .fuel-calculator {
@@ -2560,7 +2567,7 @@ button {
 .fuel-result strong {
 	font-family: var(--font-head);
 	font-size: var(--fs-base2);
-	color: var(--white);
+	color: var(--text);
 }
 
 .fuel-calculator__note {
@@ -2667,7 +2674,7 @@ button {
 	font-family: var(--font-head);
 	font-size: var(--fs-base2);
 	font-weight: 700;
-	color: var(--white);
+	color: var(--text);
 	list-style: none;
 	cursor: pointer;
 }
@@ -3340,4 +3347,69 @@ select:focus {
 .rail__foot .btn svg {
 	width: 16px;
 	height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento y entrada (pase «premium sutil»)
+   -------------------------------------------------------------------------- */
+
+/* Entrada de secciones al hacer scroll (la clase .reveal la añade main.js) */
+.reveal {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+	transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+
+.reveal.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+/* Entrada cinética del hero (las clases las añade main.js) */
+.hero.hero-anim .hero__copy > * {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.hero.hero-anim .hero__copy > *:nth-child(1) { transition-delay: 0.05s; }
+.hero.hero-anim .hero__copy > *:nth-child(2) { transition-delay: 0.12s; }
+.hero.hero-anim .hero__copy > *:nth-child(3) { transition-delay: 0.19s; }
+.hero.hero-anim .hero__copy > *:nth-child(4) { transition-delay: 0.26s; }
+.hero.hero-anim .hero__copy > *:nth-child(5) { transition-delay: 0.33s; }
+
+.hero.hero-anim.is-ready .hero__copy > * {
+	opacity: 1;
+	transform: none;
+}
+
+/* Parallax leve del hero (solo con .has-parallax) */
+.hero.has-parallax .hero__video,
+.hero.has-parallax .hero__poster {
+	transform: translate3d(0, var(--hero-py, 0px), 0) scale(1.06);
+	will-change: transform;
+}
+
+/* Feedback de pulsación en botones */
+.btn:active {
+	transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.hero.hero-anim .hero__copy > * {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+
+	.hero.has-parallax .hero__video,
+	.hero.has-parallax .hero__poster {
+		transform: none;
+	}
+
+	.btn:active {
+		transform: none;
+	}
 }

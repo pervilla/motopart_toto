@@ -381,3 +381,81 @@
 		update();
 	});
 })();
+
+// Pase «premium sutil»: entrada cinética del hero, reveals al scroll y parallax leve.
+(function () {
+	'use strict';
+
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var hero = document.querySelector('.hero');
+
+	if (hero && !reduceMotion) {
+		hero.classList.add('hero-anim');
+
+		var markReady = function () {
+			hero.classList.add('is-ready');
+		};
+
+		window.requestAnimationFrame(function () {
+			window.requestAnimationFrame(markReady);
+		});
+		window.setTimeout(markReady, 1500);
+	}
+
+	if (!reduceMotion && 'IntersectionObserver' in window) {
+		var selectors = [
+			'.section-head', '.section-intro', '.empty-block',
+			'.bike-card', '.promo-card', '.project-card', '.event-card', '.social-card',
+			'.category-card', '.post-card', '.social-links li', '.institutional__list li',
+			'.institutional__panel', '.block', '.aside-card', '.fuel-calculator',
+			'.cta-band', '.page-hero', '.moto-hero__copy', '.faq-item'
+		];
+		var targets = Array.prototype.slice.call(document.querySelectorAll(selectors.join(',')));
+
+		targets.forEach(function (el) {
+			var parent = el.parentElement;
+			var index = parent ? Array.prototype.indexOf.call(parent.children, el) : 0;
+			el.style.setProperty('--reveal-i', String(Math.min(index, 5)));
+			el.classList.add('reveal');
+		});
+
+		try {
+			var observer = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-in');
+						observer.unobserve(entry.target);
+					}
+				});
+			}, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+			targets.forEach(function (el) {
+				observer.observe(el);
+			});
+		} catch (error) {
+			targets.forEach(function (el) {
+				el.classList.add('is-in');
+			});
+		}
+	}
+
+	if (hero && !reduceMotion && window.matchMedia('(min-width: 768px)').matches) {
+		hero.classList.add('has-parallax');
+
+		var ticking = false;
+		var updateParallax = function () {
+			ticking = false;
+			var offset = Math.min(window.scrollY * 0.04, 40);
+			hero.style.setProperty('--hero-py', offset.toFixed(1) + 'px');
+		};
+
+		window.addEventListener('scroll', function () {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(updateParallax);
+			}
+		}, { passive: true });
+
+		updateParallax();
+	}
+})();

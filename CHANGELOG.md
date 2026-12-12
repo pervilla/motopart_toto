@@ -2,6 +2,20 @@
 
 Todas las modificaciones relevantes del tema `motopart-toto` y del plugin `motopart-core`.
 
+## [Tema 1.3.0] — 2026-12-12
+
+### Añadido
+- **Pase de movimiento «premium sutil»:** reveals al hacer scroll (opacidad + `translateY`, 550 ms `ease-out`, *stagger* de 60 ms), entrada cinética del hero y parallax leve del vídeo/foto. Tokens `--ease-out`, `--ease-in-out`, `--dur-*`.
+- **Contenido de muestra** reproducible con `scripts/seed-sample-content.php`: promociones, proyectos (personalización e institucional), eventos y publicaciones sociales. Sin precios ni cifras inventadas.
+
+### Corregido
+- **Categorías vacías:** `template-parts/cards/categoria.php` no recibía el término (WordPress pasa los argumentos en `$args`). Ahora se muestran las tarjetas de segmento.
+- **Contraste en modo claro:** nombres de categoría, valores de especificaciones, nombre de color, panel institucional, meta/FAQ/fuel/blockquote pasan a `var(--text)` o texto claro sobre fondo oscuro. Detector y medición de contraste en **0**.
+
+### Notas
+- Todo el movimiento respeta `prefers-reduced-motion` (contenido visible, sin animación).
+- El vídeo del hero es provisional; se reemplazará por la versión final optimizada.
+
 ## [Tema 1.2.0] · [Plugin 1.3.0] — 2026-12-12
 
 ### Cambiado
