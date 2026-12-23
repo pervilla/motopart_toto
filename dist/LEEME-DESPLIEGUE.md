@@ -2,6 +2,8 @@
 
 Paquete listo para publicar **MOTOPART TOTO** en el subdominio `https://toto.juanjui.pe` de un hosting Linux con cPanel.
 
+> **Nuevo despliegue actualizado.** Incluye WordPress 7.2, el tema/plugin actuales, la base de datos con el contenido nuevo y todos los medios (incluido `1121.mp4`).
+
 ## Contenido del paquete
 
 | Archivo | Uso |
@@ -11,6 +13,19 @@ Paquete listo para publicar **MOTOPART TOTO** en el subdominio `https://toto.jua
 | `motopart-toto-database.sql` | Base de datos ya migrada a `https://toto.juanjui.pe`. |
 | `LEEME-DESPLIEGUE.md` | Esta guía. |
 | `CHECKSUMS-SHA256.txt` | Huellas SHA-256 para comprobar los archivos. |
+
+---
+
+## Reemplazo de una instalación existente
+
+Si ya hay una versión publicada en `toto.juanjui.pe` y vas a reemplazarla por este paquete:
+
+1. Haz un respaldo completo desde cPanel (**Backup** / **Backup Wizard**) de archivos y base de datos.
+2. En **Administrador de archivos**, elimina todo el contenido de la carpeta raíz del subdominio. No borres la carpeta raíz que creó cPanel.
+3. En **Bases de datos MySQL**, elimina la base de datos anterior y crea una nueva (con un usuario nuevo o el mismo, con **ALL PRIVILEGES**). También puedes eliminar todas las tablas desde phpMyAdmin.
+   - El archivo `motopart-toto-database.sql` contiene `DROP TABLE IF EXISTS` y vuelve a crear las 12 tablas de WordPress.
+4. Sigue los pasos de esta guía con los archivos nuevos.
+5. No reutilices archivos viejos de plugins, temas o medios que no estén en este paquete.
 
 ---
 
@@ -88,6 +103,7 @@ La base ya tiene:
 - El usuario administrador `admtoto` (misma contraseña que en local).
 - El sitio apuntando a `https://toto.juanjui.pe`.
 - Entradas, páginas, tipos de contenido, configuración y referencias a medios.
+- El contenido nuevo: promociones, proyectos, eventos, publicaciones y la página «Cotiza tu Yamaha».
 - Enlaces permanentes en `/%postname%/`.
 
 > Si phpMyAdmin muestra un error de privilegios, revisa que el usuario tenga **ALL PRIVILEGES** sobre la base.
@@ -216,7 +232,7 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 
 ### No aparecen las imágenes o el vídeo
 
-- Verifica que `wp-content/uploads/2026/11/` exista y tenga archivos.
+- Verifica que `wp-content/uploads/2026/11/` exista y tenga archivos (incluido `1121.mp4`).
 - Revisa permisos de `wp-content/uploads` (`755` carpetas, `644` archivos).
 
 ### El subdominio no resuelve
@@ -228,10 +244,10 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 
 ## Notas técnicas
 
-- WordPress incluido: rama 7.x (probado con PHP 8.2).
+- WordPress incluido: 7.2 (probado con PHP 8.2).
 - Tema activo: `motopart-toto`.
 - Plugin activo: `motopart-core`.
 - Prefijo de tablas: `wp_`.
 - El tema de respaldo `twentytwentyfive` se incluye por seguridad.
-- Los temas `twentytwentyfour`, `twentytwentythree`, los plugins `akismet`/`hello` y los archivos de desarrollo (`debug.log`, `readme.html`) no se incluyeron.
+- Los temas `twentytwentyfour`, `twentytwentythree`, los plugins `akismet`/`hello`/`ipsum` y los archivos de desarrollo (`debug.log`, `readme.html`) no se incluyeron.
 - El paquete no contiene credenciales reales de producción; se completan en el Paso 5.
