@@ -2,6 +2,12 @@
 
 Todas las modificaciones relevantes del tema `motopart-toto` y del plugin `motopart-core`.
 
+## [Tema 1.5.1] · [Plugin 1.5.1] — 2026-12-29
+
+### Cambiado
+- **«Personalización» oculta por defecto:** se retiró del menú principal, del menú lateral y del pie de página mientras el cliente no cuente con personal para ese servicio. Se añadió el ajuste **Mostrar «Personalización» en el menú** en `Motopart Toto → Configuración general → Secciones visibles del Home` (desactivado por defecto) para reactivarlo cuando lo necesiten.
+- En la base de datos local también se desactivó la sección **«Personaliza tu Yamaha»** del Home (`show_personalizacion = 0`). La página `/personalizacion/` sigue publicada para reactivarla fácilmente.
+
 ## [Plugin 1.5.0] — 2026-12-29
 
 ### Añadido

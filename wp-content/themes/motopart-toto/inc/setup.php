@@ -164,7 +164,7 @@ add_action( 'pre_get_posts', 'motopart_archive_queries' );
  * @return array<string,string>
  */
 function motopart_default_menu_items() {
-	return array(
+	$items = array(
 		'Inicio'           => home_url( '/' ),
 		'Motocicletas'     => get_post_type_archive_link( 'motocicleta' ),
 		'Personalización'  => motopart_page_url( 'personalizacion' ),
@@ -176,6 +176,13 @@ function motopart_default_menu_items() {
 		'Nosotros'         => motopart_page_url( 'nosotros' ),
 		'Contacto'         => motopart_page_url( 'contacto' ),
 	);
+
+	// «Personalización» está oculto mientras el cliente no ofrezca el servicio.
+	if ( ! function_exists( 'motopart_opt' ) || ! motopart_opt( 'show_personalizacion_menu', 0 ) ) {
+		unset( $items['Personalización'] );
+	}
+
+	return $items;
 }
 
 /**

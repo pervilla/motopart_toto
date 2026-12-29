@@ -221,6 +221,12 @@ function motopart_settings_fields() {
 		'show_categorias'            => array( 'section' => 'home_visibilidad', 'label' => 'Mostrar categorías', 'type' => 'checkbox' ),
 		'show_destacados'            => array( 'section' => 'home_visibilidad', 'label' => 'Mostrar modelos destacados', 'type' => 'checkbox' ),
 		'show_personalizacion'       => array( 'section' => 'home_visibilidad', 'label' => 'Mostrar personalización', 'type' => 'checkbox' ),
+	'show_personalizacion_menu'  => array(
+		'section'     => 'home_visibilidad',
+		'label'       => 'Mostrar «Personalización» en el menú',
+		'type'        => 'checkbox',
+		'description' => 'Desactivado por defecto. Actívalo cuando vuelvan a ofrecer el servicio de personalización; se muestra en el menú principal, el menú lateral y el pie de página.',
+	),
 		'show_institucional'         => array( 'section' => 'home_visibilidad', 'label' => 'Mostrar soluciones para empresas e instituciones', 'type' => 'checkbox' ),
 		'show_promociones'           => array( 'section' => 'home_visibilidad', 'label' => 'Mostrar promociones', 'type' => 'checkbox' ),
 		'show_repuestos'             => array( 'section' => 'home_visibilidad', 'label' => 'Mostrar repuestos y accesorios', 'type' => 'checkbox' ),

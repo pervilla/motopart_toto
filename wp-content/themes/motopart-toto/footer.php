@@ -74,7 +74,9 @@ $motopart_legal_links = array(
 			<?php else : ?>
 				<ul class="footer__menu">
 					<li><a href="<?php echo esc_url( motopart_catalog_url() ); ?>">Motocicletas</a></li>
-					<li><a href="<?php echo esc_url( motopart_page_url( 'personalizacion' ) ); ?>">Personalización</a></li>
+					<?php if ( motopart_opt( 'show_personalizacion_menu', 0 ) ) : ?>
+						<li><a href="<?php echo esc_url( motopart_page_url( 'personalizacion' ) ); ?>">Personalización</a></li>
+					<?php endif; ?>
 					<li><a href="<?php echo esc_url( motopart_page_url( 'soluciones-empresariales' ) ); ?>">Soluciones empresariales</a></li>
 					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'promocion' ) ? get_post_type_archive_link( 'promocion' ) : home_url( '/promociones/' ) ); ?>">Promociones</a></li>
 					<li><a href="<?php echo esc_url( motopart_experiences_url() ); ?>">Experiencias</a></li>

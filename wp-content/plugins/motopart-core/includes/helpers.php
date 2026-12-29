@@ -77,6 +77,7 @@ function motopart_settings_defaults() {
 		'show_categorias'          => 1,
 		'show_destacados'          => 1,
 		'show_personalizacion'     => 1,
+		'show_personalizacion_menu' => 0,
 		'show_institucional'       => 1,
 		'show_promociones'         => 1,
 		'show_repuestos'           => 1,
