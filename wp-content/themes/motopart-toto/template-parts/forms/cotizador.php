@@ -39,12 +39,6 @@ $nombre_modelo   = $modelo_actual ? $modelo_actual->post_title : '';
 				<li><?php motopart_icon( 'check' ); ?><span>Sin compromiso de compra</span></li>
 				<li><?php motopart_icon( 'shield' ); ?><span>Tus datos se usan solo para contactarte</span></li>
 			</ul>
-
-			<p class="cotizador__alt">
-				<?php motopart_icon( 'whatsapp' ); ?>
-				¿Prefieres escribirnos?
-				<a href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer">Cotiza por WhatsApp</a>
-			</p>
 		</div>
 
 		<div class="cotizador__panel">

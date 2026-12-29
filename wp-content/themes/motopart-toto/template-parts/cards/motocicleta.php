@@ -17,7 +17,7 @@ $segment    = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
 $cilindrada = motopart_meta_value( $post_id, 'cilindrada', '' );
 $short      = motopart_meta_value( $post_id, 'descripcion_corta', '' );
 $featured   = motopart_meta_value( $post_id, 'destacado', '' );
-$whatsapp   = motopart_whatsapp_link( 'Hola Motopart Toto, deseo información sobre la ' . get_the_title() . '.' );
+$price      = function_exists( 'motopart_moto_price_usd' ) ? motopart_moto_price_usd( $post_id ) : 0;
 
 if ( ! $short ) {
 	$short = get_the_excerpt();
@@ -52,16 +52,16 @@ if ( ! $short ) {
 			<h3 class="bike-card__title"><a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( get_the_title() ); ?></a></h3>
 		</div>
 
+		<?php if ( $price > 0 ) : ?>
+			<p class="bike-card__price"><?php echo esc_html( motopart_format_price_usd( $price ) ); ?></p>
+		<?php endif; ?>
+
 		<?php if ( $short ) : ?>
 			<p class="bike-card__desc"><?php echo esc_html( wp_trim_words( $short, 26, '…' ) ); ?></p>
 		<?php endif; ?>
 
 		<div class="bike-card__actions">
-			<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( $permalink ); ?>">Ver modelo</a>
-			<a class="btn btn--wa btn--sm" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php motopart_icon( 'whatsapp' ); ?>
-				<span>Consultar</span>
-			</a>
+			<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( $permalink ); ?>">Ver modelo <?php motopart_icon( 'arrow-right' ); ?></a>
 		</div>
 	</div>
 </article>

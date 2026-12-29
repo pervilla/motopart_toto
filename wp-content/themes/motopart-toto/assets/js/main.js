@@ -5,7 +5,7 @@
 	var openButtons = document.querySelectorAll('[data-drawer-open]');
 	var closeButtons = drawer ? drawer.querySelectorAll('[data-drawer-close]') : [];
 	var drawerPanel = drawer ? drawer.querySelector('.drawer__panel') : null;
-	var backgroundRegions = document.querySelectorAll('.site-header, .desktop-rail, .site-main, .site-footer');
+	var backgroundRegions = document.querySelectorAll('.site-header, .desktop-rail, .site-main, .site-footer, .wa-fab');
 	var lastFocused = null;
 
 	function focusableElements(container) {

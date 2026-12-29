@@ -1,4 +1,36 @@
-/* impeccable-disable overused-font: Montserrat e Inter son las fuentes de marca */
+/* Las fuentes de marca son Estricta (títulos) y Roboto (texto), igual que Yamaha Motor Perú. */
+@font-face {
+	font-family: "Estricta";
+	src: url("../fonts/estricta-regular.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Estricta";
+	src: url("../fonts/estricta-medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Estricta";
+	src: url("../fonts/estricta-bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Estricta";
+	src: url("../fonts/estricta-black.woff2") format("woff2");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
 	--fs-eyebrow: 0.7rem;
 }
@@ -6,14 +38,14 @@
 .editor-styles-wrapper {
 	background-color: #ffffff;
 	color: #111521;
-	font-family: "Inter", system-ui, sans-serif;
+	font-family: "Roboto", system-ui, sans-serif;
 }
 
 .editor-styles-wrapper h1,
 .editor-styles-wrapper h2,
 .editor-styles-wrapper h3,
 .editor-styles-wrapper h4 {
-	font-family: "Montserrat", system-ui, sans-serif;
+	font-family: "Estricta", "Roboto", system-ui, sans-serif;
 	color: #111521;
 }
 

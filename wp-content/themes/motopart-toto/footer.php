@@ -19,7 +19,8 @@ $motopart_address = motopart_opt( 'address', '' );
 $motopart_hours   = motopart_opt( 'hours', '' );
 $motopart_maps    = motopart_opt( 'maps_url', '' );
 $motopart_social  = function_exists( 'motopart_social_links' ) ? motopart_social_links() : array();
-$motopart_whatsapp = motopart_whatsapp_link( 'Hola Motopart Toto, deseo más información.' );
+$motopart_cotiza  = motopart_page_url( 'cotiza' );
+$motopart_whatsapp_number = function_exists( 'motopart_whatsapp_number' ) ? motopart_whatsapp_number() : '';
 $motopart_legal_links = array(
 	'privacy_url' => 'Política de privacidad',
 	'terms_url'   => 'Términos y condiciones',
@@ -129,11 +130,11 @@ $motopart_legal_links = array(
 		</div>
 
 		<div class="footer__cta">
-			<h2 class="footer__title">Asesoría directa</h2>
-			<p>Escríbenos y te ayudamos a elegir tu próxima motocicleta.</p>
-			<a class="btn btn--primary btn--block" href="<?php echo esc_url( $motopart_whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php motopart_icon( 'whatsapp' ); ?>
-				<span>Hablar por WhatsApp</span>
+			<h2 class="footer__title">Cotiza en línea</h2>
+			<p>Elige tu modelo y recibe una propuesta personalizada.</p>
+			<a class="btn btn--primary btn--block" href="<?php echo esc_url( $motopart_cotiza ); ?>">
+				<?php motopart_icon( 'arrow-right' ); ?>
+				<span>Cotizar mi Yamaha</span>
 			</a>
 		</div>
 	</div>
@@ -164,6 +165,12 @@ $motopart_legal_links = array(
 		<?php endif; ?>
 	</div>
 </footer>
+
+<?php if ( $motopart_whatsapp_number ) : ?>
+	<a class="wa-fab" href="<?php echo esc_url( motopart_whatsapp_link( 'Hola Motopart Toto, deseo más información.' ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+		<?php motopart_icon( 'whatsapp' ); ?>
+	</a>
+<?php endif; ?>
 
 <?php wp_footer(); ?>
 </body>

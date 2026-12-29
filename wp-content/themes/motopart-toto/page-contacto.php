@@ -13,7 +13,7 @@ get_header();
 
 $phone   = motopart_opt( 'phone', '' );
 $phone2  = motopart_opt( 'phone_secondary', '' );
-$whatsapp = motopart_whatsapp_link( 'Hola Motopart Toto, deseo recibir asesoría.' );
+$cotiza  = motopart_page_url( 'cotiza' );
 $email   = motopart_opt( 'email', '' );
 $address = motopart_opt( 'address', '' );
 $hours   = motopart_opt( 'hours', '' );
@@ -84,10 +84,10 @@ $maps    = motopart_opt( 'maps_url', '' );
 						<div class="aside-card">
 							<p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Atención directa</p>
 							<h2 class="aside-card__title">Conversemos</h2>
-							<p class="aside-card__text">Para consultas de modelos, repuestos, personalización o servicio técnico, escríbenos por WhatsApp.</p>
-							<a class="btn btn--wa btn--block" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php motopart_icon( 'whatsapp' ); ?>
-								<span>Hablar por WhatsApp</span>
+							<p class="aside-card__text">Para consultas de modelos, repuestos, personalización o servicio técnico, escríbenos por el botón de WhatsApp o visítanos.</p>
+							<a class="btn btn--primary btn--block" href="<?php echo esc_url( $cotiza ); ?>">
+								<?php motopart_icon( 'arrow-right' ); ?>
+								<span>Cotizar una motocicleta</span>
 							</a>
 							<?php if ( $maps ) : ?>
 								<a class="btn btn--ghost btn--block" href="<?php echo esc_url( $maps ); ?>" target="_blank" rel="noopener noreferrer">

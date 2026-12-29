@@ -12,7 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $title = motopart_opt( 'home_institucional_title', 'Soluciones para empresas e instituciones' );
 $intro = motopart_opt( 'home_institucional_intro', '' );
 $page  = motopart_page_url( 'soluciones-empresariales' );
-$wa    = motopart_whatsapp_link( 'Hola Motopart Toto, deseo información sobre soluciones para empresas e instituciones.' );
 $items = array(
 	array( 'icon' => 'shield', 'label' => 'Serenazgo y policía' ),
 	array( 'icon' => 'users', 'label' => 'Instituciones y empresas' ),
@@ -41,10 +40,6 @@ $items = array(
 
 				<div class="actions">
 					<a class="btn btn--primary" href="<?php echo esc_url( $page ); ?>">Conocer soluciones <?php motopart_icon( 'arrow-right' ); ?></a>
-					<a class="btn btn--ghost" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php motopart_icon( 'whatsapp' ); ?>
-						<span>Solicitar cotización</span>
-					</a>
 				</div>
 			</div>
 

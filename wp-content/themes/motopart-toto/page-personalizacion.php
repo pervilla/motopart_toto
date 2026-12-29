@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 $projects = motopart_get_projects( 9, 'personalizacion' );
-$wa       = motopart_whatsapp_link( 'Hola Motopart Toto, deseo cotizar una personalización.' );
+$cotiza   = motopart_page_url( 'cotiza' );
 $items    = array(
 	array( 'icon' => 'gear', 'title' => 'Accesorios', 'text' => 'Componentes y detalles para adaptar tu motocicleta.' ),
 	array( 'icon' => 'tag', 'title' => 'Baúles y maleteros', 'text' => 'Espacio de carga para el día a día o el trabajo.' ),
@@ -39,8 +39,8 @@ $items    = array(
 						<p class="section-intro">Adaptamos tu Yamaha con accesorios, equipamiento y soluciones para cada necesidad.</p>
 					<?php endif; ?>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
+						<a class="btn btn--primary" href="<?php echo esc_url( $cotiza ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
 							<span>Cotizar personalización</span>
 						</a>
 					</div>
@@ -104,9 +104,9 @@ $items    = array(
 						<p class="section-intro">Conversemos sobre el uso, los accesorios y el equipamiento que necesitas.</p>
 					</div>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
-							<span>Hablar con un asesor</span>
+						<a class="btn btn--primary" href="<?php echo esc_url( $cotiza ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
+							<span>Cotizar mi personalización</span>
 						</a>
 						<a class="btn btn--ghost" href="<?php echo esc_url( motopart_catalog_url() ); ?>">Explorar motocicletas <?php motopart_icon( 'arrow-right' ); ?></a>
 					</div>

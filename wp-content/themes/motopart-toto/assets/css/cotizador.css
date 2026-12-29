@@ -46,27 +46,6 @@
 	color: var(--red);
 }
 
-.cotizador__alt {
-	display: inline-flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 0.45rem;
-	margin: 0;
-	font-size: var(--fs-md);
-	color: var(--muted);
-}
-
-.cotizador__alt svg {
-	width: 17px;
-	height: 17px;
-}
-
-.cotizador__alt a {
-	color: var(--text);
-	text-decoration: underline;
-	text-underline-offset: 3px;
-}
-
 .cotizador__panel {
 	position: relative;
 	padding: clamp(1.25rem, 3vw, 2rem);

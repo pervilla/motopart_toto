@@ -16,7 +16,6 @@ $start     = motopart_meta_value( $post_id, 'fecha_inicio', '' );
 $end       = motopart_meta_value( $post_id, 'fecha_fin', '' );
 $benefits  = motopart_lines( motopart_meta_value( $post_id, 'beneficios', '' ) );
 $model_id  = (int) motopart_meta_value( $post_id, 'modelo_relacionado', 0 );
-$whatsapp  = motopart_whatsapp_link( 'Hola Motopart Toto, deseo información sobre la promoción ' . get_the_title() . '.' );
 $active    = motopart_promotion_is_active( $post_id );
 ?>
 <article class="promo-card">
@@ -59,10 +58,6 @@ $active    = motopart_promotion_is_active( $post_id );
 
 		<div class="promo-card__actions">
 			<a class="link-arrow" href="<?php echo esc_url( $permalink ); ?>">Ver promoción <?php motopart_icon( 'arrow-right' ); ?></a>
-			<a class="btn btn--wa btn--sm" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php motopart_icon( 'whatsapp' ); ?>
-				<span>Consultar</span>
-			</a>
 		</div>
 
 		<?php if ( $model_id && get_post_status( $model_id ) ) : ?>

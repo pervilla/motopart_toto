@@ -21,6 +21,7 @@ get_header();
 		$terms      = get_the_terms( $post_id, 'segmento' );
 		$segment    = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
 		$cilindrada = motopart_meta_value( $post_id, 'cilindrada', '' );
+		$price      = function_exists( 'motopart_moto_price_usd' ) ? motopart_moto_price_usd( $post_id ) : 0;
 		$short      = motopart_meta_value( $post_id, 'descripcion_corta', '' );
 		$features   = motopart_features( $post_id );
 		$specs      = motopart_specs( $post_id );
@@ -29,7 +30,6 @@ get_header();
 		$fuel       = motopart_moto_fuel_profile( $post_id );
 		$pdf_id     = (int) motopart_meta_value( $post_id, 'ficha_pdf', 0 );
 		$pdf_url    = $pdf_id ? wp_get_attachment_url( $pdf_id ) : '';
-		$wa         = motopart_whatsapp_link( 'Hola Motopart Toto, deseo información y disponibilidad de la ' . get_the_title() . '.' );
 		$phone      = motopart_opt( 'phone', '' );
 		$related    = motopart_related_motos( $post_id, 3 );
 
@@ -85,6 +85,13 @@ get_header();
 
 							<h1 class="page-title"><?php the_title(); ?></h1>
 
+							<?php if ( $price > 0 ) : ?>
+								<p class="moto-hero__price">
+									<span class="moto-hero__price-label">Precio en dólares</span>
+									<strong><?php echo esc_html( motopart_format_price_usd( $price ) ); ?></strong>
+								</p>
+							<?php endif; ?>
+
 							<?php if ( $short ) : ?>
 								<p class="section-intro"><?php echo esc_html( $short ); ?></p>
 							<?php endif; ?>
@@ -93,10 +100,6 @@ get_header();
 								<a class="btn btn--primary" href="#cotizar">
 									<?php motopart_icon( 'arrow-right' ); ?>
 									<span>Cotizar ahora</span>
-								</a>
-								<a class="btn btn--wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php motopart_icon( 'whatsapp' ); ?>
-									<span>Consultar disponibilidad</span>
 								</a>
 								<?php if ( $pdf_url ) : ?>
 									<a class="btn btn--ghost" href="<?php echo esc_url( $pdf_url ); ?>" target="_blank" rel="noopener noreferrer">
@@ -178,9 +181,9 @@ get_header();
 						<p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Asesoría</p>
 						<h2 class="aside-card__title">¿Te interesa este modelo?</h2>
 						<p class="aside-card__text">Consulta disponibilidad, equipamiento y opciones de personalización con nuestro equipo.</p>
-						<a class="btn btn--primary btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
-							<span>Hablar con un asesor</span>
+						<a class="btn btn--primary btn--block" href="#cotizar">
+							<?php motopart_icon( 'arrow-right' ); ?>
+							<span>Cotizar esta motocicleta</span>
 						</a>
 						<?php if ( $pdf_url ) : ?>
 							<a class="btn btn--ghost btn--block" href="<?php echo esc_url( $pdf_url ); ?>" target="_blank" rel="noopener noreferrer">

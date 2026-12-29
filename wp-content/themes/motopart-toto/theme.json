@@ -28,14 +28,14 @@
 			"lineHeight": true,
 			"fontFamilies": [
 				{
-					"slug": "montserrat",
-					"name": "Montserrat",
-					"fontFamily": "Montserrat, system-ui, sans-serif"
+					"slug": "estricta",
+					"name": "Estricta",
+					"fontFamily": "\"Estricta\", Roboto, system-ui, sans-serif"
 				},
 				{
-					"slug": "inter",
-					"name": "Inter",
-					"fontFamily": "Inter, system-ui, -apple-system, sans-serif"
+					"slug": "roboto",
+					"name": "Roboto",
+					"fontFamily": "Roboto, system-ui, -apple-system, sans-serif"
 				}
 			],
 			"fontSizes": [
@@ -69,7 +69,7 @@
 			"text": "#111521"
 		},
 		"typography": {
-			"fontFamily": "var:preset|font-family|inter",
+			"fontFamily": "var:preset|font-family|roboto",
 			"fontSize": "1rem",
 			"lineHeight": "1.6"
 		},
@@ -80,19 +80,19 @@
 			},
 			"h1": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|montserrat",
-					"fontWeight": "800"
+					"fontFamily": "var:preset|font-family|estricta",
+					"fontWeight": "900"
 				}
 			},
 			"h2": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|montserrat",
+					"fontFamily": "var:preset|font-family|estricta",
 					"fontWeight": "700"
 				}
 			},
 			"h3": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|montserrat",
+					"fontFamily": "var:preset|font-family|estricta",
 					"fontWeight": "700"
 				}
 			},

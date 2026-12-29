@@ -150,5 +150,27 @@
 				wrap.find('.motopart-repeater__rows').append(specsRowHtml());
 			}
 		});
+
+		// Panel Catálogo Yamaha: seleccionar todos y estado de carga.
+		$(document).on('change', '[data-check-all]', function () {
+			var group = $(this).data('check-all');
+			$('input[data-group="' + group + '"]').prop('checked', this.checked);
+		});
+
+		$(document).on('submit', 'form.motopart-yamaha-form', function (event) {
+			var form = $(this);
+			var confirmText = form.data('confirm');
+
+			if (confirmText && !window.confirm(confirmText)) {
+				event.preventDefault();
+				return;
+			}
+
+			var button = form.find('button[type="submit"]');
+
+			if (button.length && button.data('loading-text')) {
+				button.prop('disabled', true).text(button.data('loading-text'));
+			}
+		});
 	});
 })(jQuery);

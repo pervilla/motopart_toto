@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$wa      = motopart_whatsapp_link( 'Hola Motopart Toto, deseo agendar una atención de servicio técnico.' );
+$contacto = motopart_page_url( 'contacto' );
 $hours   = motopart_opt( 'hours', '' );
 $address = motopart_opt( 'address', '' );
 $phone   = motopart_opt( 'phone', '' );
@@ -39,8 +39,8 @@ $items   = array(
 						<p class="section-intro">Mantenimiento y atención para que tu Yamaha rinda en cada recorrido.</p>
 					<?php endif; ?>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
+						<a class="btn btn--primary" href="<?php echo esc_url( $contacto ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
 							<span>Agendar atención</span>
 						</a>
 					</div>
@@ -82,11 +82,10 @@ $items   = array(
 							<h2 class="section-title">Coordina tu visita</h2>
 							<p class="section-intro">Escríbenos para consultar disponibilidad, tiempos de atención y servicios para tu modelo.</p>
 							<div class="actions">
-								<a class="btn btn--wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php motopart_icon( 'whatsapp' ); ?>
-									<span>Contactar por WhatsApp</span>
+								<a class="btn btn--primary" href="<?php echo esc_url( $contacto ); ?>">
+									<?php motopart_icon( 'arrow-right' ); ?>
+									<span>Ver canales de contacto</span>
 								</a>
-								<a class="btn btn--ghost" href="<?php echo esc_url( motopart_page_url( 'contacto' ) ); ?>">Ver contacto <?php motopart_icon( 'arrow-right' ); ?></a>
 							</div>
 						</div>
 						<div class="feature-split__media">

@@ -861,7 +861,24 @@ function motopart_get_segments() {
 		)
 	);
 
-	return is_wp_error( $terms ) ? array() : $terms;
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	// Mismo orden que el menú de motos de Yamaha Motor Perú.
+	$order = array_flip( array( 'scooter', 'street', 'todo-terreno', 'mt-series', 'super-sport', 'super-touring', 'cross-enduro' ) );
+
+	usort(
+		$terms,
+		function ( $a, $b ) use ( $order ) {
+			$pos_a = isset( $order[ $a->slug ] ) ? $order[ $a->slug ] : 99;
+			$pos_b = isset( $order[ $b->slug ] ) ? $order[ $b->slug ] : 99;
+
+			return $pos_a === $pos_b ? strcmp( $a->name, $b->name ) : $pos_a <=> $pos_b;
+		}
+	);
+
+	return $terms;
 }
 
 /**

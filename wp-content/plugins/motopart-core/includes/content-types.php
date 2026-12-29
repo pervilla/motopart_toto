@@ -182,6 +182,10 @@ function motopart_register_meta_fields() {
 					$meta_type = 'integer';
 					$sanitize  = 'absint';
 					break;
+				case 'decimal':
+					$meta_type = 'number';
+					$sanitize  = 'motopart_sanitize_decimal';
+					break;
 				case 'checkbox':
 					$meta_type = 'boolean';
 					$sanitize  = 'rest_sanitize_boolean';
@@ -311,7 +315,8 @@ function motopart_create_default_terms() {
 		motopart_register_taxonomies();
 	}
 
-	$segments = array( 'Urbana', 'Sport', 'Naked', 'Doble propósito' );
+	// Categorías de motos equivalentes a las de Yamaha Motor Perú.
+	$segments = array( 'Scooter', 'Street', 'Todo Terreno', 'MT Series', 'Super Sport', 'Super Touring', 'Cross / Enduro' );
 	foreach ( $segments as $segment ) {
 		if ( ! term_exists( $segment, 'segmento' ) ) {
 			wp_insert_term( $segment, 'segmento' );

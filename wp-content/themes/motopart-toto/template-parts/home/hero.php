@@ -26,11 +26,13 @@ if ( ! $btn1_url ) {
 	$btn1_url = motopart_catalog_url();
 }
 
-if ( ! $btn2_url ) {
-	$btn2_url = motopart_whatsapp_link( 'Hola Motopart Toto, deseo cotizar una motocicleta.' );
+if ( ! $btn2_url || false !== strpos( $btn2_url, 'wa.me' ) ) {
+	$btn2_url = motopart_page_url( 'cotiza' );
 }
 
-$btn2_is_whatsapp = false !== strpos( $btn2_url, 'wa.me' );
+if ( false !== stripos( $btn2_text, 'whatsapp' ) ) {
+	$btn2_text = 'Cotiza tu Yamaha';
+}
 
 $hero_modifier = $video_url ? ' hero--video' : ( $poster ? ' hero--poster' : ' hero--empty' );
 ?>
@@ -85,8 +87,8 @@ $hero_modifier = $video_url ? ' hero--video' : ( $poster ? ' hero--poster' : ' h
 					<?php endif; ?>
 
 					<?php if ( $btn2_text ) : ?>
-						<a class="btn <?php echo $btn2_is_whatsapp ? 'btn--wa' : 'btn--ghost'; ?>" href="<?php echo esc_url( $btn2_url ); ?>"<?php echo $btn2_is_whatsapp ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
-							<?php motopart_icon( $btn2_is_whatsapp ? 'whatsapp' : 'arrow-up-right' ); ?>
+						<a class="btn btn--ghost" href="<?php echo esc_url( $btn2_url ); ?>">
+							<?php motopart_icon( 'arrow-up-right' ); ?>
 							<span><?php echo esc_html( $btn2_text ); ?></span>
 						</a>
 					<?php endif; ?>

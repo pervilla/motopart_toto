@@ -23,7 +23,6 @@ get_header();
 		$status   = motopart_meta_value( $post_id, 'estado_evento', 'proximo' );
 		$link     = motopart_meta_value( $post_id, 'enlace', '' );
 		$gallery  = motopart_gallery_ids( $post_id );
-		$wa       = motopart_whatsapp_link( 'Hola Motopart Toto, deseo información sobre ' . get_the_title() . '.' );
 		?>
 		<article <?php post_class( 'event-single' ); ?>>
 			<header class="page-hero page-hero--project">
@@ -92,11 +91,6 @@ get_header();
 								<span>Inscripción / información</span>
 							</a>
 						<?php endif; ?>
-
-						<a class="btn btn--wa btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
-							<span>Consultar por WhatsApp</span>
-						</a>
 
 						<a class="link-arrow" href="<?php echo esc_url( motopart_experiences_url() ); ?>">Ver experiencias <?php motopart_icon( 'arrow-right' ); ?></a>
 					</div>

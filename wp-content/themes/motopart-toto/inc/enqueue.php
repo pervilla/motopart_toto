@@ -27,7 +27,7 @@ function motopart_asset_version( $relative ) {
 function motopart_enqueue_assets() {
 	wp_enqueue_style(
 		'motopart-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
+		'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap',
 		array(),
 		null
 	);
@@ -80,6 +80,25 @@ function motopart_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'motopart_enqueue_assets' );
 
 /**
+ * Precarga los pesos principales de Estricta para evitar el parpadeo de títulos.
+ */
+function motopart_preload_fonts() {
+	$fonts = array(
+		'estricta-bold.woff2'  => 'font/woff2',
+		'estricta-black.woff2' => 'font/woff2',
+	);
+
+	foreach ( $fonts as $file => $type ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="%s" crossorigin />' . "\n",
+			esc_url( MOTOPART_THEME_URL . '/assets/fonts/' . $file ),
+			esc_attr( $type )
+		);
+	}
+}
+add_action( 'wp_head', 'motopart_preload_fonts', 1 );
+
+/**
  * Agrega preconnect para las fuentes.
  */
 function motopart_resource_hints( $urls, $relation_type ) {
@@ -104,7 +123,7 @@ add_filter( 'wp_resource_hints', 'motopart_resource_hints', 10, 2 );
 function motopart_block_editor_assets() {
 	wp_enqueue_style(
 		'motopart-editor-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
+		'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap',
 		array(),
 		null
 	);

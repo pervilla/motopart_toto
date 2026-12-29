@@ -16,8 +16,8 @@ $email   = motopart_opt( 'email', '' );
 $address = motopart_opt( 'address', '' );
 $hours   = motopart_opt( 'hours', '' );
 $maps    = motopart_opt( 'maps_url', '' );
-$wa      = motopart_whatsapp_link( 'Hola Motopart Toto, deseo recibir asesoría.' );
 $page    = motopart_page_url( 'contacto' );
+$cotiza  = motopart_page_url( 'cotiza' );
 ?>
 <section class="section contact-section" id="contacto">
 	<div class="container">
@@ -31,9 +31,9 @@ $page    = motopart_page_url( 'contacto' );
 				<?php endif; ?>
 
 				<div class="actions">
-					<a class="btn btn--primary" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php motopart_icon( 'whatsapp' ); ?>
-						<span>Escríbenos por WhatsApp</span>
+					<a class="btn btn--primary" href="<?php echo esc_url( $cotiza ); ?>">
+						<span>Cotiza tu Yamaha</span>
+						<?php motopart_icon( 'arrow-right' ); ?>
 					</a>
 					<a class="btn btn--ghost" href="<?php echo esc_url( $page ); ?>">Ver contacto completo <?php motopart_icon( 'arrow-right' ); ?></a>
 				</div>

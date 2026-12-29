@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $motopart_company  = motopart_opt( 'company_name', get_bloginfo( 'name' ) );
 $motopart_tagline  = motopart_opt( 'company_tagline', get_bloginfo( 'description' ) );
-$motopart_logo     = motopart_logo_url();
-$motopart_whatsapp = motopart_whatsapp_link( 'Hola Motopart Toto, deseo recibir asesoría.' );
-$motopart_phone    = motopart_opt( 'phone', '' );
+$motopart_logo    = motopart_logo_url();
+$motopart_phone   = motopart_opt( 'phone', '' );
+$motopart_cotiza  = motopart_page_url( 'cotiza' );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -58,10 +58,6 @@ $motopart_phone    = motopart_opt( 'phone', '' );
 		</nav>
 
 		<div class="header__actions">
-			<a class="btn btn--wa btn--sm header__wa" href="<?php echo esc_url( $motopart_whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php motopart_icon( 'whatsapp' ); ?>
-				<span>WhatsApp</span>
-			</a>
 			<?php if ( $motopart_phone ) : ?>
 				<a class="header__phone" href="<?php echo esc_url( function_exists( 'motopart_tel_href' ) ? motopart_tel_href( $motopart_phone ) : 'tel:' . preg_replace( '/[^\d+]/', '', $motopart_phone ) ); ?>">
 					<?php motopart_icon( 'phone' ); ?>
@@ -109,9 +105,9 @@ $motopart_phone    = motopart_opt( 'phone', '' );
 			<p class="rail__hours"><?php motopart_icon( 'clock' ); ?><?php echo esc_html( motopart_opt( 'hours', '' ) ); ?></p>
 		<?php endif; ?>
 
-		<a class="btn btn--wa btn--block" href="<?php echo esc_url( $motopart_whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-			<?php motopart_icon( 'whatsapp' ); ?>
-			<span>Cotizar por WhatsApp</span>
+		<a class="btn btn--primary btn--block" href="<?php echo esc_url( $motopart_cotiza ); ?>">
+			<?php motopart_icon( 'arrow-right' ); ?>
+			<span>Cotiza tu Yamaha</span>
 		</a>
 
 		<?php if ( $motopart_phone ) : ?>
@@ -152,9 +148,9 @@ $motopart_phone    = motopart_opt( 'phone', '' );
 			<?php if ( motopart_opt( 'hours', '' ) ) : ?>
 				<p class="drawer__meta"><?php motopart_icon( 'clock' ); ?><?php echo esc_html( motopart_opt( 'hours', '' ) ); ?></p>
 			<?php endif; ?>
-			<a class="btn btn--primary btn--block" href="<?php echo esc_url( $motopart_whatsapp ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php motopart_icon( 'whatsapp' ); ?>
-				<span>Asesoría por WhatsApp</span>
+			<a class="btn btn--primary btn--block" href="<?php echo esc_url( $motopart_cotiza ); ?>">
+				<?php motopart_icon( 'arrow-right' ); ?>
+				<span>Cotiza tu Yamaha</span>
 			</a>
 		</div>
 	</div>

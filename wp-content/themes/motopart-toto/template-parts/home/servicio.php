@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $title = motopart_opt( 'home_servicio_title', 'Servicio técnico' );
 $intro = motopart_opt( 'home_servicio_intro', '' );
-$page  = motopart_page_url( 'servicio-tecnico' );
-$wa    = motopart_whatsapp_link( 'Hola Motopart Toto, deseo agendar un servicio técnico.' );
-$items = array(
+$page    = motopart_page_url( 'servicio-tecnico' );
+$contact = motopart_page_url( 'contacto' );
+$items   = array(
 	'Mantenimiento preventivo',
 	'Revisión y ajuste',
 	'Atención de postventa',
@@ -39,10 +39,7 @@ $items = array(
 
 				<div class="actions">
 					<a class="btn btn--primary" href="<?php echo esc_url( $page ); ?>">Ver servicio técnico <?php motopart_icon( 'arrow-right' ); ?></a>
-					<a class="btn btn--wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php motopart_icon( 'whatsapp' ); ?>
-						<span>Agendar atención</span>
-					</a>
+					<a class="btn btn--ghost" href="<?php echo esc_url( $contact ); ?>">Agendar atención <?php motopart_icon( 'arrow-right' ); ?></a>
 				</div>
 			</div>
 

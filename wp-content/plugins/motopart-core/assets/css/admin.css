@@ -192,6 +192,125 @@
 	padding-left: 18px;
 }
 
+/* Panel Catálogo Yamaha */
+
+.motopart-yamaha__intro {
+	max-width: 780px;
+	font-size: 14px;
+}
+
+.motopart-yamaha-form {
+	margin: 12px 0 20px;
+}
+
+.motopart-yamaha-empty {
+	max-width: 720px;
+	margin-top: 20px;
+	padding: 18px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.motopart-yamaha-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 18px 0;
+}
+
+.motopart-yamaha-stat {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 10px 14px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	font-size: 13px;
+	color: #50575e;
+}
+
+.motopart-yamaha-stat strong {
+	font-size: 18px;
+	color: #1d2327;
+}
+
+.motopart-yamaha-stat--new {
+	border-color: #72aee6;
+	background: #f0f6fc;
+}
+
+.motopart-yamaha-stat--price {
+	border-color: #dba617;
+	background: #fcf9e8;
+}
+
+.motopart-yamaha-table {
+	margin-top: 10px;
+}
+
+.motopart-yamaha-table td,
+.motopart-yamaha-table th {
+	vertical-align: middle;
+}
+
+.motopart-yamaha-model {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.motopart-yamaha-thumb {
+	width: 86px;
+	height: 58px;
+	object-fit: contain;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 4px;
+	box-sizing: border-box;
+}
+
+.motopart-yamaha-diff.is-up {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.motopart-yamaha-diff.is-down {
+	color: #137333;
+	font-weight: 600;
+}
+
+.motopart-yamaha-ok {
+	color: #137333;
+	font-weight: 600;
+}
+
+.motopart-yamaha-warnings {
+	margin: 12px 0;
+	padding: 10px 14px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.motopart-yamaha-warnings summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.motopart-yamaha-log {
+	margin: 6px 0 4px;
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.motopart-yamaha-log li {
+	margin-bottom: 4px;
+	font-size: 13px;
+}
+
 @media (max-width: 782px) {
 	.motopart-repeater__row {
 		align-items: stretch;

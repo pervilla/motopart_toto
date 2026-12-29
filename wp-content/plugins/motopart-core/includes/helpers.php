@@ -55,7 +55,7 @@ function motopart_settings_defaults() {
 		'hero_subtitle'            => 'La pasión por Yamaha se vive en cada recorrido. Descubre motocicletas, accesorios y soluciones para cada camino.',
 		'hero_btn1_text'           => 'Explorar motocicletas',
 		'hero_btn1_url'            => '',
-		'hero_btn2_text'           => 'Cotizar por WhatsApp',
+		'hero_btn2_text'           => 'Cotiza tu Yamaha',
 		'hero_btn2_url'            => '',
 
 		// Calculadora de combustible.
@@ -162,6 +162,35 @@ function motopart_get_meta( $post_id, $key, $default = '' ) {
 	}
 
 	return $value;
+}
+
+/**
+ * Devuelve el precio en dólares de una motocicleta.
+ *
+ * @param int $post_id ID de la motocicleta.
+ * @return float
+ */
+function motopart_moto_price_usd( $post_id ) {
+	return (float) motopart_get_meta( $post_id, 'precio_usd', 0 );
+}
+
+/**
+ * Formatea un importe en dólares con el estilo de Yamaha Motor Perú.
+ *
+ * Ejemplo: 7699 → "US$ 7,699".
+ *
+ * @param float $amount Importe.
+ * @return string
+ */
+function motopart_format_price_usd( $amount ) {
+	$amount   = (float) $amount;
+	$decimals = ( floor( $amount ) === $amount ) ? 0 : 2;
+
+	if ( $amount <= 0 ) {
+		return '';
+	}
+
+	return 'US$ ' . number_format( $amount, $decimals, '.', ',' );
 }
 
 /**

@@ -17,6 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 function motopart_meta_fields() {
 	return array(
 		'motocicleta' => array(
+			'precio_usd'       => array(
+				'label'       => 'Precio en USD',
+				'type'        => 'decimal',
+				'placeholder' => 'Ej. 7699',
+				'description' => 'Precio de venta en dólares. Se muestra como US$ 7,699 en el catálogo y en la ficha.',
+			),
 			'cilindrada'       => array(
 				'label'       => 'Cilindrada',
 				'type'        => 'text',
@@ -364,6 +370,18 @@ function motopart_sanitize_specs_value( $value ) {
 }
 
 /**
+ * Sanitiza un número decimal positivo (precios, medidas).
+ *
+ * @param mixed $value Valor recibido.
+ * @return float
+ */
+function motopart_sanitize_decimal( $value ) {
+	$value = str_replace( ',', '.', trim( (string) $value ) );
+
+	return max( 0, round( (float) $value, 2 ) );
+}
+
+/**
  * Normaliza los colores a filas con nombre, color e imagen.
  *
  * @param mixed $value Valor guardado o enviado.
@@ -641,6 +659,16 @@ function motopart_render_field( $key, $field, $value ) {
 			);
 			break;
 
+		case 'decimal':
+			printf(
+				'<input type="number" step="0.01" min="0" class="small-text" id="%1$s" name="%2$s" value="%3$s" placeholder="%4$s" />',
+				esc_attr( $id ),
+				esc_attr( $name ),
+				esc_attr( (string) $value ),
+				esc_attr( $placeholder )
+			);
+			break;
+
 		case 'date':
 			printf(
 				'<input type="date" id="%1$s" name="%2$s" value="%3$s" />',
@@ -797,6 +825,9 @@ function motopart_save_meta_boxes( $post_id ) {
 			case 'post_select':
 				$value = absint( $value );
 				break;
+			case 'decimal':
+				$value = motopart_sanitize_decimal( $value );
+				break;
 			case 'gallery':
 				$value = motopart_sanitize_id_list( $value );
 				break;
@@ -834,7 +865,7 @@ function motopart_admin_assets( $hook ) {
 		$allowed = true;
 	}
 
-	if ( false === $allowed && ! empty( $_GET['page'] ) && 'motopart-settings' === $_GET['page'] ) {
+	if ( false === $allowed && ! empty( $_GET['page'] ) && in_array( $_GET['page'], array( 'motopart-settings', 'motopart-yamaha' ), true ) ) {
 		$allowed = true;
 	}
 

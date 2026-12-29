@@ -25,7 +25,7 @@ get_header();
 		$client     = motopart_meta_value( $post_id, 'cliente', '' );
 		$equipment  = motopart_lines( motopart_meta_value( $post_id, 'equipamiento', '' ) );
 		$gallery    = motopart_gallery_ids( $post_id );
-		$wa         = motopart_whatsapp_link( 'Hola Motopart Toto, deseo un proyecto similar a ' . get_the_title() . '.' );
+		$contacto   = motopart_page_url( 'contacto' );
 		?>
 		<article <?php post_class( 'project-single' ); ?>>
 			<header class="page-hero page-hero--project">
@@ -102,8 +102,8 @@ get_header();
 								<li><span>Categoría</span><strong><?php echo esc_html( $category->name ); ?></strong></li>
 							<?php endif; ?>
 						</ul>
-						<a class="btn btn--primary btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
+						<a class="btn btn--primary btn--block" href="<?php echo esc_url( $contacto ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
 							<span>Quiero un proyecto similar</span>
 						</a>
 						<a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'proyecto' ) ); ?>">Ver todos los proyectos <?php motopart_icon( 'arrow-right' ); ?></a>

@@ -113,8 +113,15 @@ function motopart_archive_queries( $query ) {
 
 	if ( 'motocicleta' === $post_type ) {
 		$query->set( 'posts_per_page', 9 );
-		$query->set( 'orderby', 'date' );
-		$query->set( 'order', 'DESC' );
+		// Respeta el orden del catálogo de Yamaha (Scooter → Street → … → Cross / Enduro).
+		$query->set(
+			'orderby',
+			array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			)
+		);
+		$query->set( 'order', 'ASC' );
 
 		if ( ! empty( $_GET['segmento'] ) ) {
 			$query->set(

@@ -2,6 +2,40 @@
 
 Todas las modificaciones relevantes del tema `motopart-toto` y del plugin `motopart-core`.
 
+## [Plugin 1.5.0] — 2026-12-29
+
+### Añadido
+- **Panel «Catálogo Yamaha»** en `Motopart Toto → Catálogo Yamaha`: botón **«Revisar novedades de Yamaha»** que escanea el catálogo de Yamaha sin modificar el sitio y muestra:
+  - Modelos nuevos con categoría, precio USD, contenido y botón **«Importar seleccionados»** (ficha completa con imágenes).
+  - Cambios de precio con precio actual, precio Yamaha y diferencia, y botón **«Aplicar precios seleccionados»** (solo actualiza el precio; no pisa textos, specs, colores ni imágenes).
+  - Posibles modelos descontinuados (solo aviso) y fichas no disponibles en Yamaha.
+- **Modos seguros por WP-CLI:** `wp motopart sync-yamaha --new-only` y `--prices-only`, ambos compatibles con `--dry-run`, `--only`, `--limit`, `--skip-media` y `--cache-dir`.
+- El resultado de la revisión se guarda en un transient de 2 horas y el panel muestra un resumen de la última revisión.
+
+### Notas
+- La reimportación completa (`wp motopart sync-yamaha` sin opciones) sigue disponible para soporte y sobrescribe la ficha completa de todos los modelos; no está expuesta como botón en el panel.
+
+## [Tema 1.5.0] · [Plugin 1.4.0] — 2026-12-29
+
+### Añadido
+- **Catálogo Yamaha de motos:** sincronización con `yamaha-motor.com.pe` mediante `wp motopart sync-yamaha` (incluida en `includes/yamaha-sync.php`). Importa categorías, modelos, precio en USD, descripción, características, especificaciones, colores con imagen y galería. Admite `--dry-run`, `--skip-media`, `--only=<ids>`, `--limit=<n>` y `--cache-dir=<ruta>`.
+- **Categorías oficiales:** Scooter, Street, Todo Terreno, MT Series, Super Sport, Super Touring y Cross / Enduro, en el mismo orden que el menú de Yamaha. Se eliminaron los segmentos antiguos (Urbana, Sport, Naked, Doble propósito).
+- **Precio en USD:** nuevo campo `precio_usd` (decimal) en la ficha de motocicleta, helpers `motopart_moto_price_usd()` / `motopart_format_price_usd()` y visualización `US$ 7,699` en tarjetas, ficha y administración. No se guardan precios en soles ni TCR.
+- **Orden del catálogo:** el archivo de motocicletas y los filtros respetan el orden de Yamaha.
+
+### Notas
+- El catálogo local quedó con 30 motocicletas (la ficha de YZF-R1 en Yamaha devuelve «contenido no disponible» y se omite).
+- La sincronización completa sustituye textos, especificaciones, colores, galería e imagen principal de cada modelo; el precio se guarda como número para permitir actualizaciones futuras.
+
+## [Tema 1.4.0] — 2026-12-29
+
+### Cambiado
+- **WhatsApp único:** se retiraron los botones e iconos de WhatsApp repartidos por el sitio (cabecera, rail, menú móvil, footer, hero, tarjetas, páginas y fichas). Ahora hay un solo **botón flotante** abajo a la derecha (`wa-fab`), visible en todo el sitio y oculto si no hay número configurado. Los CTA pasan a enlazar al cotizador, catálogo o contacto según contexto.
+- **Tipografía de marca:** se adoptó la dupla de Yamaha Motor Perú: **Estricta** (títulos, autohospedada en `assets/fonts/`) y **Roboto** (texto, precios y UI, desde Google Fonts). Se actualizaron tokens `--font-head` / `--font-body`, `theme.json`, `editor.css` y la carga de fuentes; se precargan los pesos bold y black de Estricta.
+
+### Corregido
+- **Botón secundario del hero:** recuperó contraste sobre el vídeo (texto y borde claros) tras dejar de usar el estilo verde de WhatsApp.
+
 ## [Tema 1.3.0] — 2026-12-12
 
 ### Añadido

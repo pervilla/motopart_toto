@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$wa    = motopart_whatsapp_link( 'Hola Motopart Toto, deseo consultar repuestos y accesorios.' );
-$items = array(
+$contacto = motopart_page_url( 'contacto' );
+$items    = array(
 	array( 'icon' => 'gear', 'title' => 'Repuestos', 'text' => 'Componentes para mantenimiento y cuidado de tu motocicleta.' ),
 	array( 'icon' => 'spark', 'title' => 'Accesorios', 'text' => 'Equipamiento y detalles para personalizar tu moto.' ),
 	array( 'icon' => 'bolt', 'title' => 'Lubricantes', 'text' => 'Productos para el rendimiento del motor.' ),
@@ -36,8 +36,8 @@ $items = array(
 						<p class="section-intro">Repuestos, accesorios, lubricantes y equipamiento para tu Yamaha.</p>
 					<?php endif; ?>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
+						<a class="btn btn--primary" href="<?php echo esc_url( $contacto ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
 							<span>Consultar disponibilidad</span>
 						</a>
 					</div>
@@ -65,7 +65,7 @@ $items = array(
 								<span class="feature-card__icon"><?php motopart_icon( $item['icon'] ); ?></span>
 								<h3 class="feature-card__title"><?php echo esc_html( $item['title'] ); ?></h3>
 								<p class="feature-card__text"><?php echo esc_html( $item['text'] ); ?></p>
-								<a class="link-arrow" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">Consultar <?php motopart_icon( 'arrow-right' ); ?></a>
+								<a class="link-arrow" href="<?php echo esc_url( $contacto ); ?>">Consultar <?php motopart_icon( 'arrow-right' ); ?></a>
 							</article>
 						<?php endforeach; ?>
 					</div>
@@ -79,11 +79,10 @@ $items = array(
 						<p class="section-intro">Envíanos el modelo y el componente que necesitas para orientarte.</p>
 					</div>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
-							<span>Consultar por WhatsApp</span>
+						<a class="btn btn--primary" href="<?php echo esc_url( $contacto ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
+							<span>Ver canales de contacto</span>
 						</a>
-						<a class="btn btn--ghost" href="<?php echo esc_url( motopart_page_url( 'contacto' ) ); ?>">Ver contacto <?php motopart_icon( 'arrow-right' ); ?></a>
 					</div>
 				</div>
 			</section>

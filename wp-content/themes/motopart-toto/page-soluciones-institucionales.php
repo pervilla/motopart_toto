@@ -12,8 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 $projects            = motopart_get_projects( 6, 'institucional' );
-$wa_quote            = motopart_whatsapp_link( 'Hola Motopart Toto, deseo solicitar una cotización para motocicletas de mi empresa o institución.' );
-$wa_advisor          = motopart_whatsapp_link( 'Hola Motopart Toto, deseo asesoría para un proyecto de motocicletas para mi empresa o institución.' );
+$cotiza_url          = motopart_page_url( 'cotiza' );
 $contact_url         = motopart_page_url( 'contacto' );
 $catalog_url         = motopart_catalog_url();
 $personalization_url = motopart_page_url( 'personalizacion' );
@@ -38,7 +37,7 @@ $solutions = array(
 		'lead'       => 'Motocicletas que pueden configurarse para actividades de vigilancia, patrullaje y seguridad ciudadana municipal.',
 		'text'       => 'Evaluamos alternativas de equipamiento como sistemas de señalización, iluminación, comunicación, defensas, maleteros y otros accesorios según los requerimientos del proyecto y la normativa aplicable.',
 		'link_label' => 'Consultar equipamiento',
-		'link_url'   => $wa_advisor,
+		'link_url'   => $contact_url,
 	),
 	array(
 		'icon'       => 'shield',
@@ -46,7 +45,7 @@ $solutions = array(
 		'lead'       => 'Soluciones de motocicletas y equipamiento para proyectos institucionales que requieren unidades adaptadas a determinadas condiciones de operación.',
 		'text'       => 'Cada configuración debe evaluarse según el modelo, las especificaciones técnicas y los requerimientos de la institución.',
 		'link_label' => 'Solicitar cotización',
-		'link_url'   => $wa_quote,
+		'link_url'   => $cotiza_url,
 	),
 	array(
 		'icon'       => 'tag',
@@ -100,8 +99,8 @@ $request_items = array(
 					<p class="section-intro"><strong><?php echo esc_html( $hero_intro ); ?></strong></p>
 					<p class="section-intro">En MOTOPART TOTO ofrecemos soluciones en motocicletas Yamaha, equipamiento y personalización para empresas, instituciones y organizaciones que necesitan vehículos eficientes para sus operaciones.</p>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa_quote ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
+						<a class="btn btn--primary" href="<?php echo esc_url( $cotiza_url ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
 							<span>Solicitar cotización</span>
 						</a>
 						<a class="btn btn--ghost" href="<?php echo esc_url( $contact_url ); ?>">Contactar con un asesor <?php motopart_icon( 'arrow-right' ); ?></a>
@@ -146,7 +145,7 @@ $request_items = array(
 								<h3 class="feature-card__title"><?php echo esc_html( $solution['title'] ); ?></h3>
 								<p class="feature-card__text"><?php echo esc_html( $solution['lead'] ); ?></p>
 								<p class="feature-card__text"><?php echo esc_html( $solution['text'] ); ?></p>
-								<a class="link-arrow" href="<?php echo esc_url( $solution['link_url'] ); ?>"<?php echo 0 === strpos( $solution['link_url'], 'https://wa.me' ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+								<a class="link-arrow" href="<?php echo esc_url( $solution['link_url'] ); ?>">
 									<?php echo esc_html( $solution['link_label'] ); ?>
 									<?php motopart_icon( 'arrow-right' ); ?>
 								</a>
@@ -164,8 +163,8 @@ $request_items = array(
 							<h2 class="section-title">Adaptamos tu motocicleta al uso previsto</h2>
 							<p class="section-intro">Adaptamos la presentación y el equipamiento de las motocicletas según el uso previsto. Entre las opciones que pueden evaluarse se encuentran:</p>
 							<div class="actions">
-								<a class="btn btn--primary" href="<?php echo esc_url( $wa_advisor ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php motopart_icon( 'whatsapp' ); ?>
+								<a class="btn btn--primary" href="<?php echo esc_url( $contact_url ); ?>">
+									<?php motopart_icon( 'arrow-right' ); ?>
 									<span>Consultar equipamiento</span>
 								</a>
 								<a class="btn btn--ghost" href="<?php echo esc_url( $personalization_url ); ?>">Ver personalización <?php motopart_icon( 'arrow-right' ); ?></a>
@@ -234,13 +233,13 @@ $request_items = array(
 							<h2 class="section-title">¿Necesitas motocicletas para tu empresa o institución?</h2>
 							<p class="section-intro">Envíanos los detalles de tu proyecto. Podemos evaluar requerimientos para una motocicleta individual o una flota de unidades.</p>
 							<div class="actions">
-								<a class="btn btn--primary" href="<?php echo esc_url( $wa_quote ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php motopart_icon( 'whatsapp' ); ?>
+								<a class="btn btn--primary" href="<?php echo esc_url( $cotiza_url ); ?>">
+									<?php motopart_icon( 'arrow-right' ); ?>
 									<span>Solicitar cotización institucional</span>
 								</a>
-								<a class="btn btn--ghost" href="<?php echo esc_url( $wa_advisor ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php motopart_icon( 'whatsapp' ); ?>
-									<span>Hablar por WhatsApp</span>
+								<a class="btn btn--ghost" href="<?php echo esc_url( $contact_url ); ?>">
+									<?php motopart_icon( 'arrow-right' ); ?>
+									<span>Hablar con un asesor</span>
 								</a>
 							</div>
 						</div>
@@ -280,13 +279,13 @@ $request_items = array(
 						<p class="section-intro">Solicita información y asesoría para tu próximo proyecto.</p>
 					</div>
 					<div class="actions">
-						<a class="btn btn--primary" href="<?php echo esc_url( $wa_quote ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
+						<a class="btn btn--primary" href="<?php echo esc_url( $cotiza_url ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
 							<span>Solicitar cotización institucional</span>
 						</a>
-						<a class="btn btn--ghost" href="<?php echo esc_url( $wa_advisor ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
-							<span>Hablar por WhatsApp</span>
+						<a class="btn btn--ghost" href="<?php echo esc_url( $contact_url ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
+							<span>Hablar con un asesor</span>
 						</a>
 					</div>
 				</div>

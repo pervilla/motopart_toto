@@ -25,7 +25,7 @@ get_header();
 		$conditions = motopart_meta_value( $post_id, 'condiciones', '' );
 		$model_id  = (int) motopart_meta_value( $post_id, 'modelo_relacionado', 0 );
 		$archive   = get_post_type_archive_link( 'promocion' );
-		$wa        = motopart_whatsapp_link( 'Hola Motopart Toto, deseo información sobre la promoción ' . get_the_title() . '.' );
+		$cotiza    = motopart_page_url( 'cotiza' );
 		?>
 		<article <?php post_class( 'promo-single' ); ?>>
 			<header class="page-hero page-hero--project">
@@ -89,7 +89,7 @@ get_header();
 						<p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Campaña</p>
 						<h2 class="aside-card__title"><?php echo esc_html( $active ? 'Aprovecha esta promoción' : 'Campaña finalizada' ); ?></h2>
 						<p class="aside-card__text">
-							<?php echo esc_html( $active ? 'Consulta condiciones y disponibilidad con un asesor.' : 'Escríbenos para conocer las promociones vigentes.' ); ?>
+							<?php echo esc_html( $active ? 'Cotiza tu modelo y consulta las condiciones con un asesor.' : 'Cotiza tu modelo y conoce las promociones vigentes.' ); ?>
 						</p>
 
 						<?php if ( $model_id && get_post_status( $model_id ) ) : ?>
@@ -99,9 +99,9 @@ get_header();
 							</a>
 						<?php endif; ?>
 
-						<a class="btn btn--primary btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php motopart_icon( 'whatsapp' ); ?>
-							<span>Consultar promoción</span>
+						<a class="btn btn--primary btn--block" href="<?php echo esc_url( $cotiza ); ?>">
+							<?php motopart_icon( 'arrow-right' ); ?>
+							<span>Solicitar cotización</span>
 						</a>
 
 						<?php if ( $archive ) : ?>

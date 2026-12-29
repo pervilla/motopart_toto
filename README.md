@@ -79,6 +79,7 @@ wp-content/
 
 ## Documentación
 
+- `docs/CATALOGO-YAMAHA.md`: sincronización del catálogo de motos y precios en USD desde Yamaha Motor Perú.
 - `docs/COTIZADOR.md`: configuración, seguridad y pruebas del cotizador con Factiliza.
 - `docs/GITHUB.md`: control de versiones y secretos.
 - `docs/ANALISIS-PRIMER-AVANCE-Y-FEEDBACK.md`: lectura del feedback del cliente («falta autonomía», «cambiar colores»), benchmark Yamaha Perú, brechas, plan y guion de reunión.

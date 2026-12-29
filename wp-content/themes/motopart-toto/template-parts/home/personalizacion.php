@@ -25,7 +25,7 @@ foreach ( $projects as $project ) {
 $title  = motopart_opt( 'home_personalizacion_title', 'Personaliza tu Yamaha' );
 $intro  = motopart_opt( 'home_personalizacion_intro', '' );
 $page   = motopart_page_url( 'personalizacion' );
-$wa     = motopart_whatsapp_link( 'Hola Motopart Toto, deseo personalizar mi motocicleta.' );
+$cotiza = motopart_page_url( 'cotiza' );
 $items  = array(
 	'Accesorios y equipamiento',
 	'Baúles y maleteros',
@@ -52,10 +52,7 @@ $items  = array(
 
 				<div class="actions">
 					<a class="btn btn--primary" href="<?php echo esc_url( $page ); ?>">Ver proyectos <?php motopart_icon( 'arrow-right' ); ?></a>
-					<a class="btn btn--wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php motopart_icon( 'whatsapp' ); ?>
-						<span>Cotizar personalización</span>
-					</a>
+					<a class="btn btn--ghost" href="<?php echo esc_url( $cotiza ); ?>">Cotizar personalización <?php motopart_icon( 'arrow-right' ); ?></a>
 				</div>
 			</div>
 
