@@ -2,15 +2,23 @@
 
 Paquete listo para publicar **MOTOPART TOTO** en el subdominio `https://toto.juanjui.pe` de un hosting Linux con cPanel.
 
-> **Nuevo despliegue actualizado.** Incluye WordPress 7.2, el tema/plugin actuales, la base de datos con el contenido nuevo y todos los medios (incluido `1121.mp4`).
+> **Nuevo despliegue actualizado.** Incluye WordPress 7.2, tema **1.5.1** y plugin **1.5.1**, la base de datos con el catálogo Yamaha de 30 motos y precios en USD, y todos los medios (incluido `1121.mp4` y las imágenes nuevas de los modelos).
+>
+> **Novedades principales de esta versión:**
+> - Un solo botón flotante de WhatsApp; se quitaron los botones de WhatsApp repetidos en las páginas.
+> - Tipografía de marca: Estricta (títulos) y Roboto (texto y precios), igual que Yamaha Motor Perú.
+> - Catálogo con las 7 categorías de Yamaha (Scooter, Street, Todo Terreno, MT Series, Super Sport, Super Touring, Cross / Enduro) y 30 motos.
+> - Precio en dólares (`US$ 7,699`) en catálogo y ficha; no se muestran soles ni TCR.
+> - Panel **Motopart Toto → Catálogo Yamaha** para revisar novedades, importar modelos nuevos y aplicar cambios de precio.
+> - La sección **«Personalización»** quedó oculta del menú y del Home; se puede reactivar en **Configuración general → Secciones visibles del Home**.
 
 ## Contenido del paquete
 
 | Archivo | Uso |
 | --- | --- |
-| `motopart-toto-web.zip` | WordPress completo + tema `motopart-toto` + plugin `motopart-core` (sin medios). |
-| `motopart-toto-uploads.zip` | Carpeta `wp-content/uploads` con imágenes, PDF y vídeos. |
-| `motopart-toto-database.sql` | Base de datos ya migrada a `https://toto.juanjui.pe`. |
+| `motopart-toto-web.zip` | WordPress 7.2 completo + tema `motopart-toto` 1.5.1 + plugin `motopart-core` 1.5.1 + `wp-config.php` de producción con marcadores (sin medios). |
+| `motopart-toto-uploads.zip` | Carpeta `wp-content/uploads` completa con imágenes, PDF y vídeos (incluye las imágenes nuevas del catálogo, ~397 MB). |
+| `motopart-toto-database.sql` | Base de datos ya migrada a `https://toto.juanjui.pe` (30 motos, precios USD, ajustes y contenido). |
 | `LEEME-DESPLIEGUE.md` | Esta guía. |
 | `CHECKSUMS-SHA256.txt` | Huellas SHA-256 para comprobar los archivos. |
 
@@ -83,7 +91,8 @@ Recomendaciones del hosting:
    - Debe quedar `index.php`, `wp-admin/`, `wp-content/`, `wp-includes/` directamente en la raíz del subdominio.
    - Si la extracción crea una carpeta intermedia, mueve el contenido a la raíz.
 5. Selecciona `motopart-toto-uploads.zip` → **Extraer** en la misma raíz.
-   - Los archivos deben quedar dentro de `wp-content/uploads/`.
+   - El ZIP ya incluye la ruta `wp-content/uploads/`, así que al extraerlo en la raíz del subdominio los archivos quedan directamente en su sitio.
+   - Deben existir `wp-content/uploads/2026/11/` (medios anteriores, incluido `1121.mp4`) y `wp-content/uploads/2026/12/` (imágenes nuevas de las 30 motos).
 
 > Si el hosting limita el tamaño de subida, usa FTP (FileZilla) con los datos de **Cuentas FTP** de cPanel, o sube los ZIP por partes.
 
@@ -102,11 +111,15 @@ La base ya tiene:
 
 - El usuario administrador `admtoto` (misma contraseña que en local).
 - El sitio apuntando a `https://toto.juanjui.pe`.
-- Entradas, páginas, tipos de contenido, configuración y referencias a medios.
-- El contenido nuevo: promociones, proyectos, eventos, publicaciones y la página «Cotiza tu Yamaha».
-- Enlaces permanentes en `/%postname%/`.
+- **Catálogo Yamaha:** 30 motos publicadas con las 7 categorías oficiales (Scooter, Street, Todo Terreno, MT Series, Super Sport, Super Touring, Cross / Enduro), especificaciones, características, colores, galería, imagen principal y **precio en USD**.
+- Textos, promociones, proyectos, eventos, publicaciones, páginas y la página «Cotiza tu Yamaha».
+- Configuración general: WhatsApp, portada, tipografía y visibilidad; **Personalización** desactivada del menú y del Home (reactivable desde Configuración general).
+- Enlaces permanentes en `/%postname%/`, reglas de reescritura y versión del plugin 1.5.1.
+- Nota: la moto **YZF-R1** no se incluyó porque su ficha en Yamaha devuelve «contenido no disponible». El panel **Catálogo Yamaha** avisará si Yamaha publica nuevos modelos o cambia precios.
 
 > Si phpMyAdmin muestra un error de privilegios, revisa que el usuario tenga **ALL PRIVILEGES** sobre la base.
+>
+> Si la importación por phpMyAdmin falla por tamaño o tiempo, importa el `.sql` desde la terminal de cPanel o en varios bloques; el archivo pesa ~1.8 MB.
 
 ---
 
@@ -168,17 +181,21 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 3. Inicia sesión con el usuario `admtoto` y la contraseña que usabas en local.
    - Si no la recuerdas, usa **¿Olvidaste tu contraseña?** o restablécala desde phpMyAdmin/cPanel.
 4. En **Ajustes → Enlaces permanentes**, pulsa **Guardar cambios** una vez. Esto regenera las reglas de reescritura.
-5. Si el sitio se ve sin estilos, borra la caché del navegador y revisa que el tema **Motopart Toto** esté activo.
-6. Si falta contenido, revisa que el plugin **Motopart Core** esté activo.
+5. Si el sitio se ve sin estilos, borra la caché del navegador y revisa que el tema **Motopart Toto** esté activo (versión 1.5.1).
+6. Si falta contenido, revisa que el plugin **Motopart Core** esté activo (versión 1.5.1).
+7. Entra a **Motopart Toto → Catálogo Yamaha** y comprueba que el panel carga. Pulsa **«Revisar novedades de Yamaha»** solo si quieres comprobar el estado actual; no modifica nada.
 
 ---
 
 ## Paso 9 · Revisión posterior a la publicación
 
 - Portada: vídeo, póster, logo y textos del hero.
-- Catálogo de motocicletas, promociones, proyectos, eventos y publicaciones.
-- Menú principal en **Apariencia → Menús**.
-- **Motopart Toto → Configuración general**: empresa, contacto, redes y documentos legales.
+- Tipografía nueva (Estricta para títulos y Roboto para texto) y botón flotante único de WhatsApp abajo a la derecha.
+- Menú: **Personalización** no debe aparecer (menú principal, lateral, móvil y pie); la sección «Personaliza tu Yamaha» tampoco debe salir en el Home.
+- Catálogo: 7 categorías y 30 motos, con precio en dólares visible en tarjetas y fichas (por ejemplo MT-03 ABS: `US$ 7,699`).
+- Ficha de moto: descripción, características, especificaciones, colores con imagen y galería.
+- **Motopart Toto → Catálogo Yamaha**: el panel debe abrir y mostrar el botón «Revisar novedades de Yamaha».
+- **Motopart Toto → Configuración general**: empresa, contacto, redes, documentos legales y visibilidad de secciones.
 - Enlaces del pie de página y redes sociales.
 - Formulario/WhatsApp de contacto (según lo configurado).
 - Revisión en móvil.
@@ -232,8 +249,9 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 
 ### No aparecen las imágenes o el vídeo
 
-- Verifica que `wp-content/uploads/2026/11/` exista y tenga archivos (incluido `1121.mp4`).
+- Verifica que `wp-content/uploads/2026/11/` exista y tenga archivos (incluido `1121.mp4`) y que `wp-content/uploads/2026/12/` tenga las imágenes nuevas de las motos.
 - Revisa permisos de `wp-content/uploads` (`755` carpetas, `644` archivos).
+- El ZIP de medios pesa ~397 MB; si el Administrador de archivos de cPanel no permite extraerlo, súbelo por FTP (FileZilla) y extráelo en la raíz del subdominio respetando la carpeta `wp-content/uploads/`.
 
 ### El subdominio no resuelve
 
@@ -245,9 +263,10 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 ## Notas técnicas
 
 - WordPress incluido: 7.2 (probado con PHP 8.2).
-- Tema activo: `motopart-toto`.
-- Plugin activo: `motopart-core`.
-- Prefijo de tablas: `wp_`.
+- Tema activo: `motopart-toto` 1.5.1.
+- Plugin activo: `motopart-core` 1.5.1.
+- Prefijo de tablas: `wp_` · 12 tablas.
 - El tema de respaldo `twentytwentyfive` se incluye por seguridad.
-- Los temas `twentytwentyfour`, `twentytwentythree`, los plugins `akismet`/`hello`/`ipsum` y los archivos de desarrollo (`debug.log`, `readme.html`) no se incluyeron.
-- El paquete no contiene credenciales reales de producción; se completan en el Paso 5.
+- Los temas `twentytwentyfour`, `twentytwentythree`, los plugins `akismet`/`hello`/`ipsum` y los archivos de desarrollo (`debug.log`, `readme.html`, `router.php`, `compare.html`) no se incluyeron.
+- El paquete no contiene credenciales reales de producción; se completan en el Paso 5 (`wp-config.php` es una plantilla con marcadores). Si ya tienes un `wp-config.php` funcionando en el servidor, guárdalo antes de extraer el ZIP y restáuralo después con los datos actualizados.
+- Para el cotizador, recuerda definir `MOTOPART_FACTILIZA_TOKEN` en `wp-config.php` o en **Configuración general → Integraciones y cotizaciones** si aún no está configurado en producción.
