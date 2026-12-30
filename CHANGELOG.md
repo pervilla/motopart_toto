@@ -2,6 +2,14 @@
 
 Todas las modificaciones relevantes del tema `motopart-toto` y del plugin `motopart-core`.
 
+## [Tema 1.5.2] — 2026-12-30
+
+### Corregido
+- **Imágenes de producto sin recortes:** las fotos de las motos Yamaha tienen proporciones distintas (cuadradas, 3:2, etc.) y los tamaños `motopart-card` / `motopart-wide` las recortaban. Las tarjetas y la ficha ahora usan versiones proporcionales sin recorte (`medium_large`, `large` o la original), con `object-fit: contain` y fondo de panel suave.
+- **Tarjetas del catálogo:** recuadro 4:3 con la moto completa centrada y espacio para las etiquetas de cilindrada y categoría.
+- **Ficha de moto:** imagen principal 4:3 sin cortes (también al cambiar de color) y galería 16:9 con la foto completa.
+- **Tarjetas de color:** usan la imagen sin recortar al cambiar de color en la ficha.
+
 ## [Tema 1.5.1] · [Plugin 1.5.1] — 2026-12-29
 
 ### Cambiado

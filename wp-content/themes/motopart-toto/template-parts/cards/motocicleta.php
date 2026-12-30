@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $post_id    = get_the_ID();
 $permalink  = get_permalink();
-$image      = motopart_post_image_url( $post_id, 'motopart-card' );
+$image      = function_exists( 'motopart_moto_card_image_url' ) ? motopart_moto_card_image_url( $post_id ) : motopart_post_image_url( $post_id, 'motopart-card' );
 $terms      = get_the_terms( $post_id, 'segmento' );
 $segment    = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
 $cilindrada = motopart_meta_value( $post_id, 'cilindrada', '' );
@@ -26,7 +26,7 @@ if ( ! $short ) {
 <article class="bike-card">
 	<a class="bike-card__media" href="<?php echo esc_url( $permalink ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 		<?php if ( $image ) : ?>
-			<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" width="720" height="460" />
+			<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" width="720" height="540" />
 		<?php else : ?>
 			<span class="media-placeholder"><span>Imagen pendiente</span></span>
 		<?php endif; ?>

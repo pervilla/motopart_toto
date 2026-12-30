@@ -2,7 +2,7 @@
 
 Paquete listo para publicar **MOTOPART TOTO** en el subdominio `https://toto.juanjui.pe` de un hosting Linux con cPanel.
 
-> **Nuevo despliegue actualizado.** Incluye WordPress 7.2, tema **1.5.1** y plugin **1.5.1**, la base de datos con el catálogo Yamaha de 30 motos y precios en USD, y todos los medios (incluido `1121.mp4` y las imágenes nuevas de los modelos).
+> **Nuevo despliegue actualizado.** Incluye WordPress 7.2, tema **1.5.2** y plugin **1.5.1**, la base de datos con el catálogo Yamaha de 30 motos y precios en USD, y todos los medios (incluido `1121.mp4` y las imágenes nuevas de los modelos).
 >
 > **Novedades principales de esta versión:**
 > - Un solo botón flotante de WhatsApp; se quitaron los botones de WhatsApp repetidos en las páginas.
@@ -11,12 +11,13 @@ Paquete listo para publicar **MOTOPART TOTO** en el subdominio `https://toto.jua
 > - Precio en dólares (`US$ 7,699`) en catálogo y ficha; no se muestran soles ni TCR.
 > - Panel **Motopart Toto → Catálogo Yamaha** para revisar novedades, importar modelos nuevos y aplicar cambios de precio.
 > - La sección **«Personalización»** quedó oculta del menú y del Home; se puede reactivar en **Configuración general → Secciones visibles del Home**.
+> - **Imágenes de producto sin recortes:** las tarjetas del catálogo, la ficha y la galería muestran la moto completa aunque las fotos de Yamaha tengan proporciones distintas.
 
 ## Contenido del paquete
 
 | Archivo | Uso |
 | --- | --- |
-| `motopart-toto-web.zip` | WordPress 7.2 completo + tema `motopart-toto` 1.5.1 + plugin `motopart-core` 1.5.1 + `wp-config.php` de producción con marcadores (sin medios). |
+| `motopart-toto-web.zip` | WordPress 7.2 completo + tema `motopart-toto` 1.5.2 + plugin `motopart-core` 1.5.1 + `wp-config.php` de producción con marcadores (sin medios). |
 | `motopart-toto-uploads.zip` | Carpeta `wp-content/uploads` completa con imágenes, PDF y vídeos (incluye las imágenes nuevas del catálogo, ~397 MB). |
 | `motopart-toto-database.sql` | Base de datos ya migrada a `https://toto.juanjui.pe` (30 motos, precios USD, ajustes y contenido). |
 | `LEEME-DESPLIEGUE.md` | Esta guía. |
@@ -181,7 +182,7 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 3. Inicia sesión con el usuario `admtoto` y la contraseña que usabas en local.
    - Si no la recuerdas, usa **¿Olvidaste tu contraseña?** o restablécala desde phpMyAdmin/cPanel.
 4. En **Ajustes → Enlaces permanentes**, pulsa **Guardar cambios** una vez. Esto regenera las reglas de reescritura.
-5. Si el sitio se ve sin estilos, borra la caché del navegador y revisa que el tema **Motopart Toto** esté activo (versión 1.5.1).
+5. Si el sitio se ve sin estilos, borra la caché del navegador y revisa que el tema **Motopart Toto** esté activo (versión 1.5.2).
 6. Si falta contenido, revisa que el plugin **Motopart Core** esté activo (versión 1.5.1).
 7. Entra a **Motopart Toto → Catálogo Yamaha** y comprueba que el panel carga. Pulsa **«Revisar novedades de Yamaha»** solo si quieres comprobar el estado actual; no modifica nada.
 
@@ -263,7 +264,7 @@ define( 'WP_SITEURL', 'https://toto.juanjui.pe' );
 ## Notas técnicas
 
 - WordPress incluido: 7.2 (probado con PHP 8.2).
-- Tema activo: `motopart-toto` 1.5.1.
+- Tema activo: `motopart-toto` 1.5.2.
 - Plugin activo: `motopart-core` 1.5.1.
 - Prefijo de tablas: `wp_` · 12 tablas.
 - El tema de respaldo `twentytwentyfive` se incluye por seguridad.

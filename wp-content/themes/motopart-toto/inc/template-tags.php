@@ -186,6 +186,84 @@ function motopart_post_image_url( $post_id, $size = 'motopart-card' ) {
 }
 
 /**
+ * Devuelve la URL de una imagen de motocicleta sin recortar.
+ *
+ * Las fotos de producto de Yamaha tienen proporciones muy distintas entre sí
+ * (cuadradas, 3:2, etc.). Para las motos usamos tamaños proporcionales
+ * (medium_large / large) y nunca los tamaños con recorte duro del tema.
+ *
+ * @param int    $attachment_id ID del adjunto.
+ * @param string $context       card|detail.
+ * @return string
+ */
+function motopart_moto_attachment_url( $attachment_id, $context = 'detail' ) {
+	$attachment_id = absint( $attachment_id );
+
+	if ( ! $attachment_id ) {
+		return '';
+	}
+
+	$sizes = 'card' === $context ? array( 'medium_large' ) : array( 'large', 'medium_large' );
+
+	foreach ( $sizes as $size ) {
+		$url = wp_get_attachment_image_url( $attachment_id, $size );
+		if ( $url ) {
+			return (string) $url;
+		}
+	}
+
+	$url = wp_get_attachment_url( $attachment_id );
+
+	return $url ? (string) $url : '';
+}
+
+/**
+ * Imagen principal de una motocicleta para tarjetas, sin recortes.
+ *
+ * @param int $post_id ID de la moto.
+ * @return string
+ */
+function motopart_moto_card_image_url( $post_id ) {
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+
+	if ( $attachment_id ) {
+		$url = motopart_moto_attachment_url( $attachment_id, 'card' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	return motopart_post_image_url( $post_id, 'motopart-card' );
+}
+
+/**
+ * Imagen principal de una motocicleta para la ficha, sin recortes.
+ *
+ * @param int $post_id ID de la moto.
+ * @return string
+ */
+function motopart_moto_main_image_url( $post_id ) {
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+
+	if ( $attachment_id ) {
+		$url = motopart_moto_attachment_url( $attachment_id, 'detail' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	$gallery = motopart_gallery_ids( $post_id );
+	if ( $gallery ) {
+		$url = motopart_moto_attachment_url( $gallery[0], 'detail' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	return motopart_post_image_url( $post_id, 'motopart-wide' );
+}
+
+/**
  * Convierte texto en líneas limpias.
  *
  * @param string $value Texto.
@@ -278,8 +356,8 @@ function motopart_moto_colors( $post_id ) {
 			'name'      => $name,
 			'hex'       => $hex,
 			'image'     => $image,
-			'image_url' => $image ? (string) wp_get_attachment_image_url( $image, 'motopart-wide' ) : '',
-			'thumb_url' => $image ? (string) wp_get_attachment_image_url( $image, 'motopart-card' ) : '',
+			'image_url' => $image ? motopart_moto_attachment_url( $image, 'detail' ) : '',
+			'thumb_url' => $image ? motopart_moto_attachment_url( $image, 'card' ) : '',
 		);
 	}
 

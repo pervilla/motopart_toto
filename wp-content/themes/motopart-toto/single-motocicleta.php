@@ -17,7 +17,7 @@ get_header();
 		the_post();
 
 		$post_id    = get_the_ID();
-		$image      = motopart_post_image_url( $post_id, 'motopart-wide' );
+		$image      = function_exists( 'motopart_moto_main_image_url' ) ? motopart_moto_main_image_url( $post_id ) : motopart_post_image_url( $post_id, 'motopart-wide' );
 		$terms      = get_the_terms( $post_id, 'segmento' );
 		$segment    = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
 		$cilindrada = motopart_meta_value( $post_id, 'cilindrada', '' );
@@ -53,7 +53,7 @@ get_header();
 						<div class="moto-hero__media" data-color-gallery data-color-alt-base="<?php echo esc_attr( get_the_title() ); ?>">
 							<p class="sr-only" role="status" aria-live="polite" data-color-status></p>
 							<?php if ( $image ) : ?>
-								<img data-color-main src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="1440" height="810" />
+								<img data-color-main src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="1200" height="900" />
 							<?php else : ?>
 								<span class="media-placeholder media-placeholder--large"><span>Imagen pendiente</span></span>
 							<?php endif; ?>
@@ -168,7 +168,7 @@ get_header();
 							<div class="gallery-grid">
 								<?php foreach ( $gallery as $attachment_id ) : ?>
 									<figure class="gallery-grid__item">
-										<?php echo wp_get_attachment_image( $attachment_id, 'motopart-card', false, array( 'loading' => 'lazy' ) ); ?>
+										<?php echo wp_get_attachment_image( $attachment_id, 'large', false, array( 'loading' => 'lazy' ) ); ?>
 									</figure>
 								<?php endforeach; ?>
 							</div>
